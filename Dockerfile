@@ -11,7 +11,7 @@ RUN mvn dependency:go-offline
 # copy source code
 COPY src ./src
 
-
+RUN mvn clean package -DskipTests
 # 2️⃣ Run stage (nhẹ)
 FROM eclipse-temurin:21-jre
 WORKDIR /app
