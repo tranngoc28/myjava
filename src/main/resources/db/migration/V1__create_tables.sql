@@ -86,7 +86,7 @@ create table responses (
   response_id INT not null comment '記録番号'
   , survey_id INT not null comment 'アンケート番号'
   , user_id INT not null comment 'ユーザー番号'
-  , status VARCHAR(20) default draft not null comment '状態'
+  , status VARCHAR(20) default 'draft' not null comment '状態'
   , submitted_at TIME comment '回答日'
   , constraint responses_PKC primary key (response_id)
 ) comment '回答記録(responses)' ;
@@ -98,7 +98,7 @@ create table survey_users (
   , survey_id INT not null comment 'アンケート番号'
   , user_id INT not null comment 'ユーザー番号'
   , survey_role VARCHAR(30) not null comment '権限'
-  , `mail_sent_flg ` BOOLEAN default false not null comment 'メール送信'
+  , mail_sent_flg  BOOLEAN default false not null comment 'メール送信'
   , mail_sent_at TIME comment '送信日'
   , created_at TIME not null comment '登録日'
   , constraint survey_users_PKC primary key (survey_user_id)
@@ -119,7 +119,7 @@ create table surveys (
 
 -- ユーザー(users)
 -- * RestoreFromTempTable
-create table USERS (
+create table users (
   user_id INT not null comment 'ユーザー番号　id'
   , username VARCHAR(100) not null comment 'ユーザー名　username'
   , email VARCHAR(255) not null comment 'メールアドレス　email'
@@ -128,6 +128,6 @@ create table USERS (
   , deleted_flg BOOLEAN default false not null comment '削除'
   , department_id INT comment '部署番号'
   , created_at TIME not null comment '登録日　created_at'
-  , constraint USERS_PKC primary key (user_id)
+  , constraint users_PKC primary key (user_id)
 ) comment 'ユーザー(users)' ;
 
