@@ -22,6 +22,7 @@ create table categories (
   , constraint categories_PKC primary key (category_id)
 ) comment 'カテゴリー(categories)' ;
 
+
 -- 部署（departments）
 -- * RestoreFromTempTable
 create table departments (
@@ -100,6 +101,7 @@ create table survey_users (
   , survey_role VARCHAR(30) not null comment '権限'
   , mail_sent_flg  BOOLEAN default false not null comment 'メール送信'
   , mail_sent_at TIME comment '送信日'
+  , confirmed_flg  BOOLEAN default false not null comment 'ユーザー確定'
   , created_at TIME not null comment '登録日'
   , constraint survey_users_PKC primary key (survey_user_id)
 ) comment 'アンケートユーザー連携(survey_users)' ;
@@ -131,3 +133,32 @@ create table users (
   , constraint users_PKC primary key (user_id)
 ) comment 'ユーザー(users)' ;
 
+
+
+-- categories → surveys
+ALTER TABLE categories
+  ADD CONSTRAINT fk_categories_survey
+  FOREIGN KEY (survey_id)
+  REFERENCES surveys(survey_id)
+  ON DELETE CASCADE;
+
+-- questions → surveys
+ALTER TABLE questions
+  ADD CONSTRAINT fk_questions_survey
+  FOREIGN KEY (survey_id)
+  REFERENCES surveys(survey_id)
+  ON DELETE CASCADE;
+
+-- question_choices → questions
+ALTER TABLE question_choices
+  ADD CONSTRAINT fk_question_choices_question
+  FOREIGN KEY (question_id)
+  REFERENCES questions(question_id)
+  ON DELETE CASCADE;
+
+-- survey_users → surveys
+ALTER TABLE survey_users
+  ADD CONSTRAINT fk_survey_users_survey
+  FOREIGN KEY (survey_id)
+  REFERENCES surveys(survey_id)
+  ON DELETE CASCADE;
