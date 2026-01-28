@@ -30,7 +30,7 @@ create table departments (
   , name VARCHAR(100) not null comment '部署名'
   , level VARCHAR(20) not null comment '階層'
   , parent_id INT not null comment '配属部署番号'
-  , created_at TIME not null comment '登録日'
+  , created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP comment '登録日'
   , constraint departments_PKC primary key (department_id)
 ) comment '部署（departments）' ;
 
@@ -42,7 +42,7 @@ create table password_reset_tokens (
   , token VARCHAR(255) not null comment 'トークン'
   , expired_at TIME not null comment '有効期限'
   , used_flg BOOLEAN default false not null comment '使用状況'
-  , created_at TIME not null comment '登録日'
+  , created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP comment '登録日'
   , constraint password_reset_tokens_PKC primary key (id)
 ) comment 'パスワード設定URL（password_reset_tokens）' ;
 
@@ -102,7 +102,7 @@ create table survey_users (
   , mail_sent_flg  BOOLEAN default false not null comment 'メール送信'
   , mail_sent_at TIME comment '送信日'
   , confirmed_flg  BOOLEAN default false not null comment 'ユーザー確定'
-  , created_at TIME not null comment '登録日'
+  , created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP comment '登録日'
   , constraint survey_users_PKC primary key (survey_user_id)
 ) comment 'アンケートユーザー連携(survey_users)' ;
 
@@ -115,7 +115,7 @@ create table surveys (
   , respondent_start_at TIME comment '開始日'
   , respondent_end_at TIME comment '終了日'
   , status VARCHAR(30) not null comment '状態'
-  , created_at TIME not null comment '登録日'
+  , created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP comment '登録日'
   , constraint surveys_PKC primary key (survey_id)
 ) comment 'アンケート(surveys)' ;
 
@@ -129,7 +129,7 @@ create table users (
   , role VARCHAR(50) not null comment '権限　role'
   , deleted_flg BOOLEAN default false not null comment '削除'
   , department_id INT comment '部署番号'
-  , created_at TIME not null comment '登録日　created_at'
+  , created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP comment '登録日　created_at'
   , constraint users_PKC primary key (user_id)
 ) comment 'ユーザー(users)' ;
 
