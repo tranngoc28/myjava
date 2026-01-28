@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Email</title>
+</head>
+<body>
+
+<form action="/email" method="post">メールアドレス
+    <input type="email"
+           name="email"
+           placeholder="メールアドレス入力ください"
+           th:value="${email}">
+           
+    <button type="submit" th:if="${!mailSent}">次へ</button>
+</form>
+
+<p th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+<div th:if="${mailSent}">
+    <p>パスワード設計用のメールを送信いたしました。メールをご確認のうえ、記載されているURLからパスワードを設計してください。</p>
+
+    <form action="/email" method="post">
+        <input type="hidden" name="email" th:value="${email}">
+        <button type="submit">メール再送信する</button>
+    </form>
+</div>
+
+</body>
+</html>
