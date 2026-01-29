@@ -13,30 +13,30 @@ import com.myteam.myapp.services.auth.SendPasswordResetMailService;
 @RequestMapping("/email")
 public class AuthController {
 
-    private final SendPasswordResetMailService service;
+	private final SendPasswordResetMailService service;
 
-    public AuthController(SendPasswordResetMailService service) {
-        this.service = service;
-    }
-    @GetMapping
-    public String showForm(Model model) {
-        model.addAttribute("mailSent", false);
-        return "email";
-    }
+	public AuthController(SendPasswordResetMailService service) {
+		this.service = service;
+	}
 
-    @PostMapping
-    public String send(@RequestParam String email, Model model) {
+	@GetMapping
+	public String showForm(Model model) {
+		model.addAttribute("mailSent", false);
+		return "email";
+	}
 
-    	 try {
-             service.authenticate(email);
-             model.addAttribute("mailSent", true);
-         } catch (IllegalArgumentException e) {
-        	 model.addAttribute("mailSent", false);
-             model.addAttribute("errorMessage", e.getMessage());
-         }
+	@PostMapping
+	public String send(@RequestParam String email, Model model) {
 
-        
-        return "email";
-    }
+		try {
+			service.authenticate(email);
+			model.addAttribute("mailSent", true);
+			model.addAttribute("email", email);
+		} catch (IllegalArgumentException e) {
+			model.addAttribute("mailSent", false);
+			model.addAttribute("errorMessage", e.getMessage());
+		}
+
+		return "email";
+	}
 }
-
