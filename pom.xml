@@ -90,6 +90,22 @@
     <artifactId>spring-boot-starter-flyway</artifactId>
     </dependency>
 
+
+<!-- Validation (NotBlank, Email, Size, Pattern...) -->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-validation</artifactId>
+</dependency>
+
+
+<!-- Password hash (BCrypt) -->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-security</artifactId>
+</dependency>
+
+
+
   
 	</dependencies>
 
