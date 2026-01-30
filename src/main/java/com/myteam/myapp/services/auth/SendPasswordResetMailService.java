@@ -1,6 +1,7 @@
 package com.myteam.myapp.services.auth;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
@@ -14,52 +15,48 @@ import com.myteam.myapp.repository.UserRepository;
 @Service
 public class SendPasswordResetMailService {
 
-    private final UserRepository userRepository;
-    private final PasswordResetTokenRepository tokenRepository;
-    private final MailService mailService;
+	private final UserRepository userRepository;
+	private final PasswordResetTokenRepository tokenRepository;
+	private final MailService mailService;
 
-    public SendPasswordResetMailService(
-        UserRepository userRepository,
-        PasswordResetTokenRepository tokenRepository,
-        MailService mailService
-    ) {
-        this.userRepository = userRepository;
-        this.tokenRepository = tokenRepository;
-        this.mailService = mailService;
-    }
+	public SendPasswordResetMailService(
+			UserRepository userRepository,
+			PasswordResetTokenRepository tokenRepository,
+			MailService mailService) {
+		this.userRepository = userRepository;
+		this.tokenRepository = tokenRepository;
+		this.mailService = mailService;
+	}
 
-    public void authenticate(String email) {
+	public void authenticate(String email) {
 
-        // 1️ validate
-        if (email == null || email.isBlank()) {
-            throw new IllegalArgumentException("メールアドレスを入力してください。");
-        }
+		// 1️ validate
+		if (email == null || email.isBlank()) {
+			throw new IllegalArgumentException("メールアドレスを入力してください。");
+		}
 
-        // 2️ check user
-        User user = userRepository.findByEmail(email)
-            .orElseThrow(() ->
-                new IllegalArgumentException("このメールアドレスは登録されていません。")
-            );
+		// 2️ check user
+		User user = userRepository.findByEmail(email)
+				.orElseThrow(() -> new IllegalArgumentException("このメールアドレスは登録されていません。"));
 
-        // 3️ generate token
-        String token = UUID.randomUUID().toString();
-        LocalDateTime expiredAt = LocalDateTime.now().plusMinutes(30);
+		// 3️ generate token
+		// time-zone=UTCのため、9時間と有効期限の30分を追加してdbに保存する
+		String token = UUID.randomUUID().toString();
+		Instant expiredAt = Instant.now().plus(30, ChronoUnit.MINUTES);
 
-        // 4️ save DB
-        PasswordResetToken entity = new PasswordResetToken(
-            user.getUserId(),
-            token,
-            expiredAt
-        );
-        tokenRepository.save(entity);
+		// 4️ save DB
+		PasswordResetToken entity = new PasswordResetToken(
+				user.getUserId(),
+				token,
+				expiredAt);
+		tokenRepository.save(entity);
 
-        // 5️ send mail
-        String subject = "パスワード再設定のご案内";
-		String body =
-	    "以下のリンクをクリックしてパスワードを設定してください。\n\n" +
-	    "http://localhost:8080/password?token=" + token + "\n\n" +
-	    "※ このリンクは30分間有効です。";
-    
-        mailService.send(email, subject, body);
-    }
+		// 5️ send mail
+		String subject = "パスワード再設定のご案内";
+		String body = "以下のリンクをクリックしてパスワードを設定してください。\n\n" +
+				"http://localhost:8080/auth/password?token=" + token + "\n\n" +
+				"※ このリンクは30分間有効です。";
+
+		mailService.send(email, subject, body);
+	}
 }

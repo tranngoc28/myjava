@@ -8,7 +8,7 @@
 
 <body>
 
-	<form action="/email" method="post">メールアドレス
+	<form th:action="@{email}" method="post">メールアドレス
 		<input type="email" id="emailInput" name="email" placeholder="メールアドレス入力ください" th:value="${email}"
 			data-mailsent="[[${mailSent}]]" required>
 		<br><br>

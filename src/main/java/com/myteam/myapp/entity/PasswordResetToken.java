@@ -1,6 +1,6 @@
 package com.myteam.myapp.entity;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -9,10 +9,12 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.Getter;
+import lombok.Setter;
 
 @Entity
 @Table(name = "password_reset_tokens")
 @Getter
+@Setter
 public class PasswordResetToken {
 
 	@Id
@@ -26,15 +28,15 @@ public class PasswordResetToken {
 	private String token;
 
 	@Column(name = "expiredAt", nullable = false)
-	private LocalDateTime expiredAt;
+	private Instant expiredAt;
 
 	@Column(name = "used_flg", nullable = false)
-	private Boolean usedFlg = false;
+	private boolean usedFlg = false;
 
 	protected PasswordResetToken() {
 	}
 
-	public PasswordResetToken(Long user_id, String token, LocalDateTime expired_at) {
+	public PasswordResetToken(Long user_id, String token, Instant expired_at) {
 		this.userId = user_id;
 		this.token = token;
 		this.expiredAt = expired_at;
