@@ -52,8 +52,8 @@ public class AuthController {
 	//set password
 	@GetMapping("/password")
 	public String showPasswordForm(@RequestParam String token, Model model) {
-		System.out.println("=== /password endpoint HIT ===");
-		System.out.println("token from request = " + token);
+		//		System.out.println("=== /password endpoint HIT ===");
+		//		System.out.println("token from request = " + token);
 		try {
 			passwordResetService.validateToken(token);
 			model.addAttribute("token", token);
@@ -88,4 +88,10 @@ public class AuthController {
 			return "password";
 		}
 	}
+
+	@GetMapping("/login")
+	public String showLoginPage() {
+		return "login";
+	}
+
 }

@@ -39,19 +39,28 @@ public class SendPasswordResetMailService {
 		User user = userRepository.findByEmail(email)
 				.orElseThrow(() -> new IllegalArgumentException("このメールアドレスは登録されていません。"));
 
-		// 3️ generate token
+		// 3 check token use
+		tokenRepository.findByUserId(user.getUserId())
+				.ifPresent(oldToken -> {
+					if (!oldToken.isUsedFlg()) {
+
+						tokenRepository.delete(oldToken);
+					}
+				});
+
+		// 4 generate token
 		// time-zone=UTCのため、9時間と有効期限の30分を追加してdbに保存する
 		String token = UUID.randomUUID().toString();
 		Instant expiredAt = Instant.now().plus(30, ChronoUnit.MINUTES);
 
-		// 4️ save DB
+		// 5 save DB
 		PasswordResetToken entity = new PasswordResetToken(
 				user.getUserId(),
 				token,
 				expiredAt);
 		tokenRepository.save(entity);
 
-		// 5️ send mail
+		// 6 send mail
 		String subject = "パスワード再設定のご案内";
 		String body = "以下のリンクをクリックしてパスワードを設定してください。\n\n" +
 				"http://localhost:8080/auth/password?token=" + token + "\n\n" +
