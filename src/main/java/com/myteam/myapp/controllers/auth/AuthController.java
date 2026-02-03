@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.myteam.myapp.services.auth.PasswordResetService;
 import com.myteam.myapp.services.auth.SendPasswordResetMailService;
 
-@RestController // Chuyển sang Rest để trả về data thay vì tìm file .html
+@RestController
 @RequestMapping("/auth")
 public class AuthController {
 
@@ -25,7 +25,6 @@ public class AuthController {
 		this.passwordResetService = passwordResetService;
 	}
 
-	// 1. Gửi mail: Lấy email từ JSON body
 	@PostMapping("/email")
 	public String send(@RequestBody Map<String, String> body) {
 		String email = body.get("email"); // Giữ nguyên tên biến 'email'
@@ -37,11 +36,10 @@ public class AuthController {
 		}
 	}
 
-	// 2. Validate Token
 	@GetMapping("/password")
 	public String showPasswordForm(@RequestParam String token) {
-		System.out.println("=== /password endpoint HIT ===");
-		System.out.println("token from request = " + token);
+		//		System.out.println("=== /password endpoint HIT ===");
+		//		System.out.println("token from request = " + token);
 		try {
 			passwordResetService.validateToken(token);
 			return "Token valid: " + token;
@@ -50,18 +48,17 @@ public class AuthController {
 		}
 	}
 
-	// 3. Reset Password: Lấy 3 biến từ JSON body
 	@PostMapping("/password")
 	public String resetPassword(@RequestBody Map<String, String> body) {
-		// Giữ nguyên toàn bộ tên biến cũ của bạn
+
 		String token = body.get("token");
 		String newPassword = body.get("newPassword");
 		String confirmPassword = body.get("confirmPassword");
 
-		System.out.println("=== POST /password ===");
-		System.out.println("token = " + token);
-		System.out.println("newPassword = " + newPassword);
-		System.out.println("confirmPassword = " + confirmPassword);
+		//		System.out.println("=== POST /password ===");
+		//		System.out.println("token = " + token);
+		//		System.out.println("newPassword = " + newPassword);
+		//		System.out.println("confirmPassword = " + confirmPassword);
 
 		if (newPassword == null || !newPassword.equals(confirmPassword)) {
 			return "パスワードが一致しません。";
