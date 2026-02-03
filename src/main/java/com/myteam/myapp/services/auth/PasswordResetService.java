@@ -24,8 +24,10 @@ public class PasswordResetService {
 	}
 
 	public PasswordResetToken validateToken(String token) {
+		System.out.println("token " + token);
 		PasswordResetToken resetToken = passwordResetTokenRepository
 				.findByToken(token)
+
 				.orElseThrow(() -> new IllegalArgumentException("トークンが存在しません。"));
 
 		//		if (resetToken.isUsedFlg()) {

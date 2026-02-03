@@ -1,16 +1,18 @@
 package com.myteam.myapp.controllers.auth;
 
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
+import java.util.Map;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 import com.myteam.myapp.services.auth.PasswordResetService;
 import com.myteam.myapp.services.auth.SendPasswordResetMailService;
 
-@Controller
+@RestController // Chuyển sang Rest để trả về data thay vì tìm file .html
 @RequestMapping("/auth")
 public class AuthController {
 
@@ -18,80 +20,58 @@ public class AuthController {
 	private final PasswordResetService passwordResetService;
 
 	public AuthController(SendPasswordResetMailService sendPasswordResetMailservice,
-			PasswordResetService passwordResetService
-
-	) {
+			PasswordResetService passwordResetService) {
 		this.sendPasswordResetMailservice = sendPasswordResetMailservice;
 		this.passwordResetService = passwordResetService;
-
 	}
 
-	//mail
-	@GetMapping("/email")
-
-	public String showForm(Model model) {
-		model.addAttribute("mailSent", false);
-		return "email";
-	}
-
+	// 1. Gửi mail: Lấy email từ JSON body
 	@PostMapping("/email")
-	public String send(@RequestParam String email, Model model) {
-
+	public String send(@RequestBody Map<String, String> body) {
+		String email = body.get("email"); // Giữ nguyên tên biến 'email'
 		try {
 			sendPasswordResetMailservice.authenticate(email);
-			model.addAttribute("mailSent", true);
-			model.addAttribute("email", email);
+			return "Mail sent to: " + email;
 		} catch (IllegalArgumentException e) {
-			model.addAttribute("mailSent", false);
-			model.addAttribute("errorMessage", e.getMessage());
+			return "Error: " + e.getMessage();
 		}
-
-		return "email";
 	}
 
-	//set password
+	// 2. Validate Token
 	@GetMapping("/password")
-	public String showPasswordForm(@RequestParam String token, Model model) {
-		//		System.out.println("=== /password endpoint HIT ===");
-		//		System.out.println("token from request = " + token);
+	public String showPasswordForm(@RequestParam String token) {
+		System.out.println("=== /password endpoint HIT ===");
+		System.out.println("token from request = " + token);
 		try {
 			passwordResetService.validateToken(token);
-			model.addAttribute("token", token);
-			return "password";
+			return "Token valid: " + token;
 		} catch (IllegalArgumentException | IllegalStateException e) {
-
-			model.addAttribute("errorMessage", e.getMessage());
-			return "password-expired";
+			return "Error: " + e.getMessage();
 		}
 	}
 
+	// 3. Reset Password: Lấy 3 biến từ JSON body
 	@PostMapping("/password")
-	public String resetPassword(
-			@RequestParam String token,
-			@RequestParam String newPassword,
-			@RequestParam String confirmPassword,
-			Model model) {
+	public String resetPassword(@RequestBody Map<String, String> body) {
+		// Giữ nguyên toàn bộ tên biến cũ của bạn
+		String token = body.get("token");
+		String newPassword = body.get("newPassword");
+		String confirmPassword = body.get("confirmPassword");
 
-		if (!newPassword.equals(confirmPassword)) {
-			model.addAttribute("errorMessage", "パスワードが一致しません。");
-			model.addAttribute("token", token);
-			return "password";
+		System.out.println("=== POST /password ===");
+		System.out.println("token = " + token);
+		System.out.println("newPassword = " + newPassword);
+		System.out.println("confirmPassword = " + confirmPassword);
+
+		if (newPassword == null || !newPassword.equals(confirmPassword)) {
+			return "パスワードが一致しません。";
 		}
 
 		try {
 			passwordResetService.resetPassword(token, newPassword);
-			model.addAttribute("message", "パスワードが更新されました。");
-			return "login";
+			return "パスワードが更新されました。";
 		} catch (Exception e) {
-			model.addAttribute("errorMessage", e.getMessage());
-			model.addAttribute("token", token);
-			return "password";
+			return "Error: " + e.getMessage();
 		}
 	}
-
-	@GetMapping("/login")
-	public String showLoginPage() {
-		return "login";
-	}
-
 }
