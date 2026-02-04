@@ -4,11 +4,25 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.myteam.myapp.entity.User;
+import com.myteam.myapp.enums.Role;
 import com.myteam.myapp.exception.BusinessException;
 import com.myteam.myapp.repository.UserRepository;
 
 @Service
 public class LoginService {
+
+	// BusinessException = 403
+	public void checkRole(User user, Role requiredRole) {
+
+		if (user == null) {
+			throw new BusinessException("ログインしてください");
+		}
+
+		if (!user.getRole().hasPermission(requiredRole)) {
+			throw new BusinessException("権限がありません");
+		}
+
+	}
 
 	private final UserRepository userRepository;
 	private final PasswordEncoder passwordEncoder;
@@ -35,38 +49,24 @@ public class LoginService {
 					"メールアドレスまたはパスワードが正しくありません。");
 		}
 
-		// 4. Check status (logical delete)
+		// 4. Check logical delete
 		if (user.isDeletedFlg()) {
 			throw new IllegalArgumentException("無効なユーザーです。");
 		}
 
-		// 5. Success → return User for session
+		// 5. Success
 		return user;
-
 	}
 
-	// BusinessException = 403
-	public void checkAdmin(User user) {
-
-		if (user == null) {
-			throw new BusinessException("ログインしてください。(403)");
-		}
-
-		if (!"ADMIN".equals(user.getRole())) {
-			throw new BusinessException("この操作を行う権限がありません。(403)");
-		}
-
-		//DEBUG check error 403
-		//		if (user == null) {
-		//			throw new BusinessException("この操作を行う権限がありません。");
-		//		}
-		//
-		//		System.out.println("DEBUG ROLE = [" + user.getRole() + "]");
-		//
-		//		if (!"ADMIN".equals(user.getRole())) {
-		//			throw new BusinessException("この操作を行う権限がありません。");
-		//		}
-
-	}
+	//DEBUG check error 403
+	//		if (user == null) {
+	//			throw new BusinessException("この操作を行う権限がありません。");
+	//		}
+	//
+	//		System.out.println("DEBUG ROLE = [" + user.getRole() + "]");
+	//
+	//		if (!"ADMIN".equals(user.getRole())) {
+	//			throw new BusinessException("この操作を行う権限がありません。");
+	//		}
 
 }
