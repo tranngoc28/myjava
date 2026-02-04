@@ -26,11 +26,13 @@ public class AuthController {
 	}
 
 	@PostMapping("/email")
-	public String send(@RequestBody Map<String, String> body) {
-		String email = body.get("email"); // Giữ nguyên tên biến 'email'
+	public String send(@RequestBody Map<String, String> body) {// @RequestBodyの代わりに、@RequestParam編集
+		String email = body.get("email");
 		try {
 			sendPasswordResetMailservice.authenticate(email);
+
 			return "Mail sent to: " + email;
+			//return new RedirectView
 		} catch (IllegalArgumentException e) {
 			return "Error: " + e.getMessage();
 		}

@@ -11,6 +11,7 @@ import com.myteam.myapp.repository.UserRepository;
 import com.myteam.myapp.util.PasswordHashUtil;
 
 @Service
+
 public class PasswordResetService {
 
 	private final PasswordResetTokenRepository passwordResetTokenRepository;
@@ -29,6 +30,10 @@ public class PasswordResetService {
 				.findByToken(token)
 
 				.orElseThrow(() -> new IllegalArgumentException("トークンが存在しません。"));
+
+		if (resetToken.isUsedFlg()) {
+			throw new IllegalStateException("トークンが使用されました。");
+		}
 
 		if (isExpired(resetToken)) {
 			throw new IllegalStateException("有効期限が終了しました。");

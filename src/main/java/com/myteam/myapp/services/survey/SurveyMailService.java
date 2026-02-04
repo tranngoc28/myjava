@@ -1,0 +1,86 @@
+package com.myteam.myapp.services.survey;
+
+import java.time.Instant;
+import java.time.format.DateTimeFormatter;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.myteam.myapp.entity.SurveyUsers;
+import com.myteam.myapp.entity.Surveys;
+import com.myteam.myapp.entity.User;
+import com.myteam.myapp.mail.service.MailService;
+import com.myteam.myapp.repository.SurveyRepository;
+import com.myteam.myapp.repository.SurveyUserRepository;
+import com.myteam.myapp.repository.UserRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class SurveyMailService {
+
+	private final SurveyRepository surveyRepository;
+	private final SurveyUserRepository surveyUserRepository;
+	private final UserRepository userRepository;
+	private final MailService mailService;
+
+	@Transactional
+	public void sendSurveyNotification(Integer surveyId, String type) {
+
+		Surveys survey = surveyRepository.findById(surveyId)
+				.orElseThrow(() -> new RuntimeException("アンケートが存在しません " + surveyId));
+
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm");
+		String startTime = survey.getRespondentStartAt().format(formatter);
+		String endTime = survey.getRespondentEndAt().format(formatter);
+
+		String loginLink = "http://localhost:8080/login";
+		String subject = (type.equals("START") ? "【開始】" : "【終了】") + survey.getTitle();
+		String actionText = type.equals("START") ? "開始" : "終了";
+
+		Set<String> recipientEmails = new HashSet<>();
+
+		List<SurveyUsers> surveyUsers = surveyUserRepository.findBySurveyId(surveyId);
+		for (SurveyUsers su : surveyUsers) {
+			if ("respondent".equalsIgnoreCase(su.getSurveyRole())) {
+				userRepository.findById(su.getUserId()).ifPresent(user -> {
+					if (!user.isDeletedFlg()) {
+						recipientEmails.add(user.getEmail());
+					}
+				});
+			}
+		}
+
+		List<User> admins = userRepository.findAdminUsers();
+		for (User admin : admins) {
+			if (!admin.isDeletedFlg()) {
+				recipientEmails.add(admin.getEmail());
+			}
+		}
+
+		String bodyTemplate = "お疲れ様です。社員満足度システム管理者です。\n" +
+				"以下のアンケートが%sので、お知らせいたします。\n\n" +
+				"■ アンケート名\n" +
+				"%s\n\n" +
+				"■ 実施期間\n" +
+				"・開始日時：%s\n" +
+				"・終了日時：%s\n\n" +
+				"内容の確認および回答については、以下のリンクよりログインして行いください。\n" +
+				"URL: %s\n\n" +
+				"ご協力のほど、よろしくお願いいたします。\n" +
+				"--------------------------------------------------\n" +
+				"※本メールはシステムより自動送信されています。";
+
+		String body = String.format(bodyTemplate, survey.getTitle(), actionText, startTime, endTime, loginLink);
+
+		for (String email : recipientEmails) {
+			mailService.send(email, subject, body);
+		}
+
+		surveyUserRepository.updateMailSentStatus(surveyId, true, Instant.now());
+	}
+}

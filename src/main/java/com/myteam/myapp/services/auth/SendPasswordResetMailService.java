@@ -2,6 +2,7 @@ package com.myteam.myapp.services.auth;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.List;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
@@ -40,13 +41,13 @@ public class SendPasswordResetMailService {
 				.orElseThrow(() -> new IllegalArgumentException("このメールアドレスは登録されていません。"));
 
 		// 3 check token use
-		tokenRepository.findByUserId(user.getUserId())
-				.ifPresent(oldToken -> {
-					if (!oldToken.isUsedFlg()) {
+		List<PasswordResetToken> oldTokens = tokenRepository.findByUserId(user.getUserId());
 
-						tokenRepository.delete(oldToken);
-					}
-				});
+		for (PasswordResetToken oldToken : oldTokens) {
+			if (!oldToken.isUsedFlg()) {
+				tokenRepository.delete(oldToken);
+			}
+		}
 
 		// 4 generate token
 		// time-zone=UTCのため、9時間と有効期限の30分を追加してdbに保存する

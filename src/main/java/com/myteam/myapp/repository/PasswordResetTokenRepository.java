@@ -1,5 +1,6 @@
 package com.myteam.myapp.repository;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -11,7 +12,7 @@ public interface PasswordResetTokenRepository
 
 	Optional<PasswordResetToken> findByToken(String token);
 
-	Optional<PasswordResetToken> findByUserId(Long userId);
+	List<PasswordResetToken> findByUserId(Long userId);
 
 	void deleteByUserId(Long userId);
 }

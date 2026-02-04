@@ -19,11 +19,18 @@ public class User {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long userId;
 
+	private String username;
+
 	@Column(nullable = false, unique = true)
 	private String email;
 
 	@Column(name = "password_hash")
 	private String passwordHash;
+
+	private String role; // super_admin / admin / user
+
+	@Column(name = "deleted_flg", nullable = false)
+	private boolean deletedFlg = false;
 
 	protected User() {
 	}
