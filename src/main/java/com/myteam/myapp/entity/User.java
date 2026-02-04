@@ -79,17 +79,17 @@ public class User {
 		this.role = role;
 	}
 
-	public boolean isDeleted() {
-		return deletedFlg;
-	}
+	//	public boolean isDeleted() {
+	//		return deletedFlg;
+	//	}
 
 	public boolean isDeletedFlg() {
 		return deletedFlg;
 	}
 
-	public Boolean getDeletedFlg() {
-		return deletedFlg;
-	}
+	//	public Boolean getDeletedFlg() {
+	//		return deletedFlg;
+	//	}
 
 	public void setDeletedFlg(boolean deletedFlg) {
 		this.deletedFlg = deletedFlg;

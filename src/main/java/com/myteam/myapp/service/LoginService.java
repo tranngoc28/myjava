@@ -11,7 +11,7 @@ import com.myteam.myapp.repository.UserRepository;
 @Service
 public class LoginService {
 
-	// BusinessException = 403
+	//CHECK ROLE BusinessException = 403
 	public void checkRole(User user, Role requiredRole) {
 
 		if (user == null) {
@@ -33,7 +33,7 @@ public class LoginService {
 		this.passwordEncoder = passwordEncoder;
 	}
 
-	public User authenticate(LoginParam param) {
+	public User authenticate(LoginParam param) { //METHOD đc goi from AuthController.login()
 
 		// 1. Validate input
 		param.validate();
@@ -44,7 +44,9 @@ public class LoginService {
 						"メールアドレスまたはパスワードが正しくありません。"));
 
 		// 3. Check password
-		if (!passwordEncoder.matches(param.getPassword(), user.getPasswordHash())) {
+		if (!passwordEncoder.matches(
+				param.getPassword(),
+				user.getPasswordHash())) {
 			throw new IllegalArgumentException(
 					"メールアドレスまたはパスワードが正しくありません。");
 		}
@@ -57,16 +59,5 @@ public class LoginService {
 		// 5. Success
 		return user;
 	}
-
-	//DEBUG check error 403
-	//		if (user == null) {
-	//			throw new BusinessException("この操作を行う権限がありません。");
-	//		}
-	//
-	//		System.out.println("DEBUG ROLE = [" + user.getRole() + "]");
-	//
-	//		if (!"ADMIN".equals(user.getRole())) {
-	//			throw new BusinessException("この操作を行う権限がありません。");
-	//		}
 
 }
