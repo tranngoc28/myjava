@@ -22,25 +22,13 @@ public class AdminController {
 
 	@GetMapping("/top")
 	public String adminPage(HttpSession session) {
-
+		// 1. Lấy user đã login từ session
 		User loginUser = (User) session.getAttribute("loginUser");
-
+		// 2. CHECK ROLE 403 Ở ĐÂY
 		loginService.checkRole(loginUser, Role.ADMIN);
-
+		// 3. OK → vào màn admin
 		return "admin/top";
 	}
-
-	//	@GetMapping("/admin/top")
-	//	public String adminPage(HttpSession session) {
-	//
-	//		// 1. Lấy user đã login từ session
-	//		User loginUser = (User) session.getAttribute("loginUser");
-	//
-	//		// 2. CHECK 403 Ở ĐÂY
-	//		loginService.checkAdmin(loginUser);
-	//
-	//		// 3. OK → vào màn admin
-	//		return "admin/top"; //sẽ tạo admin/top.html sau
 
 	//TEST error 500
 	//	@GetMapping("/admin/top")
