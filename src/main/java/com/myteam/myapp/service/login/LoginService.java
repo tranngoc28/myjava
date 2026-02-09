@@ -1,4 +1,4 @@
-package com.myteam.myapp.service;
+package com.myteam.myapp.service.login;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;

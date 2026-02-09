@@ -1,13 +1,14 @@
-package com.myteam.myapp.controllers;
+package com.myteam.myapp.controllers.auth;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.myteam.myapp.entity.User;
-import com.myteam.myapp.service.LoginParam;
-import com.myteam.myapp.service.LoginService;
+import com.myteam.myapp.service.login.LoginParam;
+import com.myteam.myapp.service.login.LoginService;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
@@ -19,6 +20,12 @@ public class AuthController {
 
 	public AuthController(LoginService loginService) {
 		this.loginService = loginService;
+	}
+
+	@GetMapping("/login")
+	public String ShowLogin() {
+		return "login";
+
 	}
 
 	@PostMapping("/login")
