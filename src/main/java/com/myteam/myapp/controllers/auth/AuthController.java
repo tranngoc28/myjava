@@ -12,18 +12,21 @@ import org.springframework.web.bind.annotation.RestController;
 import com.myteam.myapp.services.auth.PasswordResetService;
 import com.myteam.myapp.services.auth.SendPasswordResetMailService;
 
+import lombok.RequiredArgsConstructor;
+
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/auth")
 public class AuthController {
 
 	private final SendPasswordResetMailService sendPasswordResetMailservice;
 	private final PasswordResetService passwordResetService;
 
-	public AuthController(SendPasswordResetMailService sendPasswordResetMailservice,
-			PasswordResetService passwordResetService) {
-		this.sendPasswordResetMailservice = sendPasswordResetMailservice;
-		this.passwordResetService = passwordResetService;
-	}
+	//	public AuthController(SendPasswordResetMailService sendPasswordResetMailservice,
+	//			PasswordResetService passwordResetService) {
+	//		this.sendPasswordResetMailservice = sendPasswordResetMailservice;
+	//		this.passwordResetService = passwordResetService;
+	//	}
 
 	@PostMapping("/email")
 	public String send(@RequestBody Map<String, String> body) {// @RequestBodyの代わりに、@RequestParam編集

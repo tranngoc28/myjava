@@ -1,19 +1,25 @@
 package com.myteam.myapp.repository;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
 
 import com.myteam.myapp.entity.User;
 
 public interface UserRepository extends JpaRepository<User, Long> {
 	Optional<User> findByEmail(String email);
 
-	//	@Query("SELECT u FROM User u WHERE u.role IN ('admin', 'super_admin')")
-	//	List<User> findAdminUsers();
-	//
-	@Query("SELECT u FROM User u WHERE u.role IN ('admin', 'super_admin') AND u.deletedFlg = false")
-	List<User> findAdminUsers();
+	//Data JPAはメソッドからクエリを生成する
+	List<User> findByRoleInAndDeletedFlgFalse(Collection<User.Role> roles);
+	//	@Query("SELECT u FROM User u WHERE u.role IN :roles AND u.deletedFlg = false")
+	//	List<User> findUsersByRoles(@Param("roles") Collection<User.Role> roles);
+
+	List<User> findByRoleAndDeletedFlgFalse(User.Role role);
+
+	List<User> findByUserIdInAndDeletedFlgFalse(Collection<Long> ids);
+
+	boolean existsByEmailAndDeletedFlgFalse(String email);
+
 }
