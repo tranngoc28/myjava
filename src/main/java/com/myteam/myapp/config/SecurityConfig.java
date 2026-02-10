@@ -15,8 +15,8 @@ public class SecurityConfig {
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		http
 				.authorizeHttpRequests(auth -> auth
-						.anyRequest().permitAll())
-				.csrf(csrf -> csrf.disable());
+						.anyRequest().permitAll()) //tạm thời không chặn gì
+				.csrf(csrf -> csrf.disable()); //tạm thời 
 
 		return http.build();
 	}

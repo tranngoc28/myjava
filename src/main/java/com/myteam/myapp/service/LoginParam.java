@@ -1,4 +1,4 @@
-package com.myteam.myapp.service.login;
+package com.myteam.myapp.service;
 
 public class LoginParam {
 

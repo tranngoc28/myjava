@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.myteam.myapp.entity.User;
-import com.myteam.myapp.service.login.LoginParam;
+import com.myteam.myapp.service.LoginParam;
 import com.myteam.myapp.service.login.LoginService;
 
 import jakarta.servlet.http.HttpServletRequest;
