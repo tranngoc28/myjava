@@ -8,37 +8,35 @@
 
 <h1>ログイン</h1>
 
-<!-- エラーメッセージ表示 -->
-<div class="error" th:if="${error}" th:text="${error}"></div>
+<form th:action="@{/login}" method="post" th:object="${loginForm}">
 
-<form th:action="@{/login}" method="post">
+    <!-- エラーメッセージ -->    
+    <!-- Validation errors -->
+    <div th:if="${#fields.hasErrors('*')}">
+        <ul>
+            <li th:each="err : ${#fields.errors('*')}"
+                th:text="${err}"></li>
+        </ul>
+    </div>
+
+    <!-- Authentication error -->
+    <div th:if="${param.error}">
+        メールアドレスまたはパスワードが正しくありません。
+    </div>
+
 
     <!-- メールアドレス -->
     <div>
-        <label for="email">メールアドレス</label><br>
-        <input
-            type="text"
-            id="email"
-            name="email"
-            maxlength="255"
-            th:value="${param.email}">
+        <input type="text" th:field="*{email}">
     </div>
 
     <!-- パスワード -->
-    <div>
-        <label for="password">パスワード</label><br>
-        <input
-            type="password"
-            id="password"
-            name="password"
-            maxlength="20">
-       
+   <div>
+        <input type="password" th:field="*{password}">
     </div>
-
+   
     <!-- ログインボタン -->
-    <div>
-        <button type="submit">ログイン</button>
-    </div>
+    <button type="submit">ログイン</button>
 
 </form>
 
