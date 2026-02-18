@@ -10,7 +10,7 @@ import com.myteam.myapp.exception.BusinessException.ErrorType;
 @ControllerAdvice //nghĩa là Bắt tất cả exception từ mọi Controller. Spring sẽ tìm method @ExceptionHandler
 public class GlobalExceptionHandler {
 
-	//LOẠI BỎ VÌ SPRING BOOT CÓ CƠ CHẾ TỰ XỬ LÝ 404
+	//LOẠI BỎ VÌ TỪ SPRING BOOT 3 CÓ CƠ CHẾ TỰ XỬ LÝ 404
 	//	// 404
 	//	@ExceptionHandler(NoResourceFoundException.class)
 	//	@ResponseStatus(HttpStatus.NOT_FOUND)
@@ -54,7 +54,7 @@ public class GlobalExceptionHandler {
 	//		model.addAttribute("message", "アクセス権限がありません。");
 	//		return "error";
 	//	}
-
+	////LOẠI BỎ VÌ TỪ SPRING BOOT 3 CÓ CƠ CHẾ TỰ XỬ LÝ 500
 	//	// 500 (System)
 	//	@ExceptionHandler(Exception.class)
 	//	@ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
