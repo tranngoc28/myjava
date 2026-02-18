@@ -10,8 +10,8 @@ import com.myteam.myapp.entity.User;
 import com.myteam.myapp.repository.UserRepository;
 
 @Service
-public class CustomUserDetailsService implements UserDetailsService {
-
+public class CustomUserDetailsService implements UserDetailsService { //Interface này bắt buộc phải có method: loadUserByUsername(String username)↓
+	//contructor để nhận userrepository từ spring
 	private final UserRepository userRepository;
 
 	public CustomUserDetailsService(UserRepository userRepository) {
@@ -19,21 +19,22 @@ public class CustomUserDetailsService implements UserDetailsService {
 	}
 
 	@Override
-	public UserDetails loadUserByUsername(String email)
+	//Spring gọi khi login
+	public UserDetails loadUserByUsername(String email) // vì SecurityConfig có .usernameParameter("email")
 			throws UsernameNotFoundException {
-
+		//lấy user từ db
 		User user = userRepository.findByEmail(email)
 				.orElseThrow(() -> new UsernameNotFoundException("ユーザーが見つかりません。"));
 
 		if (user.isDeletedFlg()) {
 			throw new UsernameNotFoundException("無効なユーザーです。");
 		}
-
+		//tạo object userdetails
 		return org.springframework.security.core.userdetails.User
-				.withUsername(user.getEmail())
-				.password(user.getPasswordHash())
-				.authorities(
-						new SimpleGrantedAuthority("ROLE_" + user.getRole().name()))
+				.withUsername(user.getEmail()) //tạo object mới chứa username
+				.password(user.getPasswordHash())// đưa mk đã mã hóa từ db, spring sẽ tự so sánh
+				.authorities( // tạo quyền cho user
+						new SimpleGrantedAuthority("ROLE_" + user.getRole().name())) //
 				.build(); //tạo object hoàn chỉnh trả về cho spring, sau đó spring ss PW, tạo Authenticaton, lưu vào SecurityContext, tạo Session 
 	}
 }

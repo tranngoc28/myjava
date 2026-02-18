@@ -9,7 +9,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class LoginForm {
-
+	//③
 	@NotBlank(message = "メールアドレスとパスワードを入力してください。")
 	@Pattern(regexp = "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", message = "メールアドレスの形式が正しくありません。")
 	private String email;
