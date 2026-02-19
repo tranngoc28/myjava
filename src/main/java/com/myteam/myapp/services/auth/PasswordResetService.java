@@ -2,27 +2,23 @@ package com.myteam.myapp.services.auth;
 
 import java.time.Instant;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.myteam.myapp.entity.PasswordResetToken;
 import com.myteam.myapp.entity.User;
 import com.myteam.myapp.repository.PasswordResetTokenRepository;
 import com.myteam.myapp.repository.UserRepository;
-import com.myteam.myapp.util.PasswordHashUtil;
+
+import lombok.RequiredArgsConstructor;
 
 @Service
-
+@RequiredArgsConstructor
 public class PasswordResetService {
 
 	private final PasswordResetTokenRepository passwordResetTokenRepository;
 	private final UserRepository userRepository;
-
-	public PasswordResetService(
-			PasswordResetTokenRepository passwordResetTokenRepository,
-			UserRepository userRepository) {
-		this.passwordResetTokenRepository = passwordResetTokenRepository;
-		this.userRepository = userRepository;
-	}
+	private final PasswordEncoder passwordEncoder;
 
 	public PasswordResetToken validateToken(String token) {
 		//		System.out.println("token " + token);
@@ -59,7 +55,9 @@ public class PasswordResetService {
 		User user = userRepository.findById(resetToken.getUserId())
 				.orElseThrow(() -> new IllegalStateException("ユーザー存在しません。"));
 
-		user.setPasswordHash(PasswordHashUtil.hash(newPassword));
+		//		user.setPasswordHash(PasswordHashUtil.hash(newPassword));//util
+		user.setPasswordHash(
+				passwordEncoder.encode(user.getPasswordHash()));//Spring security
 		userRepository.save(user);
 
 		resetToken.setUsedFlg(true);

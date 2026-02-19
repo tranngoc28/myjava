@@ -9,8 +9,8 @@ import java.util.Set;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.myteam.myapp.entity.SurveyUsers;
-import com.myteam.myapp.entity.Surveys;
+import com.myteam.myapp.entity.Survey;
+import com.myteam.myapp.entity.SurveyUser;
 import com.myteam.myapp.entity.User;
 import com.myteam.myapp.mail.service.MailService;
 import com.myteam.myapp.repository.SurveyRepository;
@@ -31,7 +31,7 @@ public class SurveyMailService {
 	@Transactional
 	public void sendSurveyNotification(Integer surveyId, String type) {
 
-		Surveys survey = surveyRepository.findById(surveyId)
+		Survey survey = surveyRepository.findById(surveyId)
 				.orElseThrow(() -> new RuntimeException("アンケートが存在しません " + surveyId));
 
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm");
@@ -44,7 +44,7 @@ public class SurveyMailService {
 
 		Set<String> recipientEmails = new HashSet<>();
 
-		List<SurveyUsers> surveyUsers = surveyUserRepository.findBySurveyId(surveyId);
+		List<SurveyUser> surveyUser = surveyUserRepository.findBySurveyId(surveyId);
 		String targetRole = type.equals("START")
 				? "respondent"
 				: "viewer";
@@ -65,9 +65,9 @@ public class SurveyMailService {
 		//				recipientEmails.add(admin.getEmail());
 		//			}
 		//		}
-		List<Long> userIds = surveyUsers.stream()
+		List<Integer> userIds = surveyUser.stream()
 				.filter(su -> targetRole.equalsIgnoreCase(su.getSurveyRole()))
-				.map(SurveyUsers::getUserId)
+				.map(SurveyUser::getUserId)
 				.toList();
 
 		if (!userIds.isEmpty()) {

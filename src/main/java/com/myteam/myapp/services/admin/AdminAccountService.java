@@ -37,7 +37,7 @@ public class AdminAccountService {
 	}
 
 	// update
-	public User updateAdmin(Long id, User updatedUser) {
+	public User updateAdmin(Integer id, User updatedUser) {
 
 		User admin = userRepository.findById(id)
 				.orElseThrow(() -> new RuntimeException("ユーザーが存在しません"));
@@ -60,7 +60,7 @@ public class AdminAccountService {
 	}
 
 	// delete
-	public void deleteAdmin(Long userId) {
+	public void deleteAdmin(Integer userId) {
 
 		User admin = userRepository.findById(userId)
 				.orElseThrow(() -> new RuntimeException("ユーザーが存在しません"));

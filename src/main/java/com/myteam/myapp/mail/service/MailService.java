@@ -10,16 +10,15 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class MailService {
 
-    private final JavaMailSender mailSender;
+	private final JavaMailSender mailSender;
 
-    public void send(String to, String subject, String body) {
+	public void send(String to, String subject, String body) {
 
-        SimpleMailMessage mail = new SimpleMailMessage();
-        mail.setTo(to);
-        mail.setSubject(subject);
-        mail.setText(body);
+		SimpleMailMessage mail = new SimpleMailMessage();
+		mail.setTo(to);
+		mail.setSubject(subject);
+		mail.setText(body);
 
-        mailSender.send(mail);
-    }
+		mailSender.send(mail);
+	}
 }
-

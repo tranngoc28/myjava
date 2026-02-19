@@ -8,7 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.myteam.myapp.entity.User;
 
-public interface UserRepository extends JpaRepository<User, Long> {
+public interface UserRepository extends JpaRepository<User, Integer> {
 	Optional<User> findByEmail(String email);
 
 	//Data JPAはメソッドからクエリを生成する
@@ -18,7 +18,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
 	List<User> findByRoleAndDeletedFlgFalse(User.Role role);
 
-	List<User> findByUserIdInAndDeletedFlgFalse(Collection<Long> ids);
+	List<User> findByUserIdInAndDeletedFlgFalse(Collection<Integer> ids);
 
 	boolean existsByEmailAndDeletedFlgFalse(String email);
 

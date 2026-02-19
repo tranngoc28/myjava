@@ -9,24 +9,24 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import com.myteam.myapp.entity.SurveyUsers;
+import com.myteam.myapp.entity.SurveyUser;
 
 import jakarta.transaction.Transactional;
 
 @Repository
-public interface SurveyUserRepository extends JpaRepository<SurveyUsers, Integer> {
+public interface SurveyUserRepository extends JpaRepository<SurveyUser, Integer> {
 
-	List<SurveyUsers> findBySurveyId(Integer surveyId);
+	List<SurveyUser> findBySurveyId(Integer surveyId);
 
 	@Modifying
 	@Transactional
-	@Query("UPDATE SurveyUsers su SET su.mailSentFlg = :status, su.mailSentAt = :sentAt " +
+	@Query("UPDATE SurveyUser su SET su.mailSentFlg = :status, su.mailSentAt = :sentAt " +
 			"WHERE su.surveyId = :surveyId")
 	int updateMailSentStatus(
 			@Param("surveyId") Integer surveyId,
 			@Param("status") boolean status,
 			@Param("sentAt") Instant sentAt);
 
-	@Query("SELECT su FROM SurveyUsers su WHERE su.surveyId = :surveyId AND su.surveyRole = 'respondent'")
-	List<SurveyUsers> findRespondentsBySurveyId(@Param("surveyId") Integer surveyId);
+	@Query("SELECT su FROM SurveyUser su WHERE su.surveyId = :surveyId AND su.surveyRole = 'respondent'")
+	List<SurveyUser> findRespondentsBySurveyId(@Param("surveyId") Integer surveyId);
 }

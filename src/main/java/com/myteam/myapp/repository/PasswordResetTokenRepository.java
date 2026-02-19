@@ -8,11 +8,11 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import com.myteam.myapp.entity.PasswordResetToken;
 
 public interface PasswordResetTokenRepository
-		extends JpaRepository<PasswordResetToken, Long> {
+		extends JpaRepository<PasswordResetToken, Integer> {
 
 	Optional<PasswordResetToken> findByToken(String token);
 
-	List<PasswordResetToken> findByUserId(Long userId);
+	List<PasswordResetToken> findByUserId(Integer userId);
 
-	void deleteByUserId(Long userId);
+	void deleteByUserId(Integer userId);
 }

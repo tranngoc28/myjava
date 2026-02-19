@@ -27,6 +27,7 @@ public class AdminController {
 
 	@GetMapping("/all")
 	public List<User> getAllAdmins() {
+		//System.out.println("=== /password endpoint HIT ===" + getAllAdmins());
 		return adminAccountService.getAllAdmins();
 	}
 
@@ -43,7 +44,7 @@ public class AdminController {
 	}
 
 	@PutMapping("/update/{user_id}")
-	public Map<String, Object> updateAdmin(@PathVariable("user_id") Long userId, @RequestBody User updatedUser) {
+	public Map<String, Object> updateAdmin(@PathVariable("user_id") Integer userId, @RequestBody User updatedUser) {
 		User updated = adminAccountService.updateAdmin(userId, updatedUser);
 		Map<String, Object> response = new HashMap<>();
 		response.put("message", "管理者アカウントが更新されました。");
@@ -54,7 +55,7 @@ public class AdminController {
 	}
 
 	@DeleteMapping("/delete/{user_id}")
-	public String deleteAdmin(@PathVariable("user_id") Long userId) {
+	public String deleteAdmin(@PathVariable("user_id") Integer userId) {
 
 		adminAccountService.deleteAdmin(userId);
 

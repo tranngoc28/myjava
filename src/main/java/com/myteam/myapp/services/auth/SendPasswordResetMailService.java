@@ -13,21 +13,15 @@ import com.myteam.myapp.mail.service.MailService;
 import com.myteam.myapp.repository.PasswordResetTokenRepository;
 import com.myteam.myapp.repository.UserRepository;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class SendPasswordResetMailService {
 
 	private final UserRepository userRepository;
 	private final PasswordResetTokenRepository tokenRepository;
 	private final MailService mailService;
-
-	public SendPasswordResetMailService(
-			UserRepository userRepository,
-			PasswordResetTokenRepository tokenRepository,
-			MailService mailService) {
-		this.userRepository = userRepository;
-		this.tokenRepository = tokenRepository;
-		this.mailService = mailService;
-	}
 
 	public void authenticate(String email) {
 

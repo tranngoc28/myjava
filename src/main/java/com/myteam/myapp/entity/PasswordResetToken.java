@@ -19,10 +19,10 @@ public class PasswordResetToken {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
+	private Integer id;
 
 	@Column(name = "user_id", nullable = false)
-	private Long userId;
+	private Integer userId;
 
 	@Column(name = "token", nullable = false)
 	private String token;
@@ -36,7 +36,7 @@ public class PasswordResetToken {
 	protected PasswordResetToken() {
 	}
 
-	public PasswordResetToken(Long user_id, String token, Instant expired_at) {
+	public PasswordResetToken(Integer user_id, String token, Instant expired_at) {
 		this.userId = user_id;
 		this.token = token;
 		this.expiredAt = expired_at;
