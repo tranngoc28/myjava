@@ -31,7 +31,7 @@ public class User {
 
 	//	private String role; // super_admin / admin / user
 	public enum Role {
-		ADMIN, SUPER_ADMIN, RESPONDENT, VIEWER
+		ADMIN, SUPER_ADMIN, USER
 	}
 
 	@Enumerated(EnumType.STRING)

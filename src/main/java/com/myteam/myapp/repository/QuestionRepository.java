@@ -12,9 +12,9 @@ import com.myteam.myapp.entity.Question;
 @Repository
 public interface QuestionRepository extends JpaRepository<Question, Integer> {
 
-	List<Question> findBySurvey_IdAndDeletedFlgFalseOrderBySortOrder(Integer surveyId);
+	List<Question> findBySurveyIdAndDeletedFlgFalseOrderBySortOrder(Integer surveyId);
 
-	List<Question> findBySurvey_IdAndCategory_IdAndDeletedFlgFalseOrderBySortOrder(
+	List<Question> findBySurveyIdAndCategory_IdAndDeletedFlgFalseOrderBySortOrder(
 			Integer surveyId, Integer categoryId);
 
 	@Query("""
@@ -26,5 +26,17 @@ public interface QuestionRepository extends JpaRepository<Question, Integer> {
 			    ORDER BY q.sortOrder
 			""")
 	List<Question> findBySurveyWithCategory(@Param("surveyId") Integer surveyId);
+
+	@Query("""
+			SELECT q
+			FROM Question q
+			WHERE q.survey.id = :surveyId
+			AND q.requiredFlg = true
+			AND q.deletedFlg = false
+			ORDER BY q.sortOrder
+
+			""")
+
+	List<Question> findRequiredQuestionsBySurveyId(@Param("surveyId") Integer surveyId);
 
 }
