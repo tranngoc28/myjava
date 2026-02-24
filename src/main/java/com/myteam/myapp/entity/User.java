@@ -38,7 +38,6 @@ public class User {
 	private Integer departmentId;
 	private LocalDateTime createdAt;
 
-	// ✅ GỘP ENUM VÀO ĐÂY
 	public enum Role {
 		USER, ADMIN, SUPERADMIN
 	}
