@@ -18,14 +18,14 @@ public class AuthController {
 
 	@PostMapping("/login")
 	public String login(
-			@Valid @ModelAttribute LoginForm form, //Đoạn này check validate ở LoginForm　
+			@Valid @ModelAttribute LoginForm form,
 			BindingResult bindingResult) {
 
-		if (bindingResult.hasErrors()) { //nếu có lỗi return login
+		if (bindingResult.hasErrors()) {
 			return "login";
 		}
 
-		return "forward:/login-process"; //forward là chuyển nội dung trong sever không ra ngoài browser
+		return "forward:/login-process";
 	}
 
 }
