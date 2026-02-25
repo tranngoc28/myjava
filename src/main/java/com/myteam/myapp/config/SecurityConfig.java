@@ -2,7 +2,6 @@ package com.myteam.myapp.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -23,12 +22,12 @@ public class SecurityConfig {
 //						.requestMatchers("/super-admin/**").hasRole("SUPERADMIN")
 //						.requestMatchers("/admin/**").hasRole("ADMIN")
 //						.requestMatchers("/home/**").hasRole("USER")
-						.anyRequest().authenticated()
+//						.anyRequest().authenticated()
+						.anyRequest().permitAll()    //仮コード  //NO user info  //NO  role  //NO authentication   コードに現在のユーザーを取得する場所がある場合 → null になります。
 						)
 	// 仮コード			
-				 .formLogin(Customizer.withDefaults())  
-		         .logout(Customizer.withDefaults())
-				
+				 
+				.csrf(csrf -> csrf.disable())
 		
 	 //仮コード			
 	
