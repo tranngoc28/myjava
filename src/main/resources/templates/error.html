@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>エラー</title>
+</head>
+<body>
+
+<h1>エラーが発生しました</h1>
+
+<div th:switch="${status}">
+
+    <p th:case="403">アクセス権限がありません。</p>
+
+    <p th:case="404">ページが見つかりません。</p>
+
+    <p th:case="500">システムエラーが発生しました。</p>
+
+    <p th:case="*">予期しないエラーが発生しました。</p>
+
+</div>
+
+<a href="/login">ログイン画面へ戻る</a>
+
+</body>
+</html>
