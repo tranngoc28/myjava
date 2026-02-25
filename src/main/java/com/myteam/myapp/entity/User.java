@@ -18,25 +18,25 @@ import lombok.Setter;
 public class User {
 
 	@Id
-	@Column(name = "user_id")
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer userId;
 
 	private String username;
 
+	@Column(nullable = false, unique = true)
 	private String email;
 
 	@Column(name = "password_hash")
 	private String passwordHash;
 
+
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false)
 	private Role role;
 
-	@Column(name = "deleted_flg")
-	private boolean deletedFlg;
+	@Column(name = "deleted_flg", nullable = false)
+	private boolean deletedFlg = false;
 
-	private Integer departmentId;
-	private LocalDateTime createdAt;
 
 	public enum Role {
 		USER, ADMIN, SUPERADMIN
