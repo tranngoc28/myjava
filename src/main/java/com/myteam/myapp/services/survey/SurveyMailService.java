@@ -78,7 +78,7 @@ public class SurveyMailService {
 		}
 
 		List<User> admins = userRepository.findByRoleInAndDeletedFlgFalse(
-				List.of(User.Role.ADMIN, User.Role.SUPER_ADMIN));
+				List.of(User.Role.ADMIN, User.Role.SUPERADMIN));
 
 		admins.forEach(admin -> recipientEmails.add(admin.getEmail()));
 
