@@ -56,9 +56,10 @@ public class PasswordResetService {
 				.orElseThrow(() -> new IllegalStateException("ユーザー存在しません。"));
 
 		//		user.setPasswordHash(PasswordHashUtil.hash(newPassword));//util
-		user.setPasswordHash(
-				passwordEncoder.encode(user.getPasswordHash()));//Spring security
+		user.setPasswordHash(passwordEncoder.encode(newPassword));
+		System.out.println("Password encoded");
 		userRepository.save(user);
+		System.out.println("User saved");
 
 		resetToken.setUsedFlg(true);
 		passwordResetTokenRepository.save(resetToken);

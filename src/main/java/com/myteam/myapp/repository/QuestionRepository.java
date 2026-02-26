@@ -12,16 +12,16 @@ import com.myteam.myapp.entity.Question;
 @Repository
 public interface QuestionRepository extends JpaRepository<Question, Integer> {
 
-	List<Question> findBySurvey_IdAndDeletedFlgFalseOrderBySortOrder(Integer surveyId);
+	List<Question> findBySurveySurveyIdAndDeletedFlgFalseOrderBySortOrder(Integer surveyId);
 
-	List<Question> findBySurvey_IdAndCategory_IdAndDeletedFlgFalseOrderBySortOrder(
+	List<Question> findBySurveySurveyIdAndCategoryCategoryIdAndDeletedFlgFalseOrderBySortOrder(
 			Integer surveyId, Integer categoryId);
 
 	@Query("""
 			    SELECT q
 			    FROM Question q
 			    LEFT JOIN FETCH q.category
-			    WHERE q.survey.id = :surveyId
+			    WHERE q.survey.surveyId = :surveyId
 			    AND q.deletedFlg = false
 			    ORDER BY q.sortOrder
 			""")
