@@ -1,7 +1,10 @@
+# Use Java 21 runtime
+FROM eclipse-temurin:21-jdk
 
-
-# 1️⃣ Build stage
-FROM maven:3.9.9-eclipse-temurin-21 AS builder
 WORKDIR /app
 
-CMD ["mvn", "spring-boot:run"]
+# Copy jar đã build
+COPY target/myjavaproject-0.0.1-SNAPSHOT.jar app.jar
+
+# Run jar
+ENTRYPOINT ["java","-jar","app.jar"]

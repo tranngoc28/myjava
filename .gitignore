@@ -34,4 +34,8 @@ build/
 .metadata/
 
 
+# Local Spring profile (do not commit)
+src/main/resources/application-local.yml
+
+# Local environment file
 .env
