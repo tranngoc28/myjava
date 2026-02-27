@@ -5,20 +5,14 @@ spring:
     password: password
     driver-class-name: com.mysql.cj.jdbc.Driver
 
+  mail:
+    host: localhost
+    port: 1025
+
   jpa:
-    show-sql: true
-    properties:
-     hibernate:
+    hibernate:
       ddl-auto: validate
-      format_sql: true
-
-  flyway:
-    enabled: true
-
-logging:
-  level:
-    org.hibernate.SQL: DEBUG
-    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    show-sql: true
 
 server:
   port: 8080
