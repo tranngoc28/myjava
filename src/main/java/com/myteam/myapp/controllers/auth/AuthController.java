@@ -1,4 +1,6 @@
 package com.myteam.myapp.controllers.auth;
+import jakarta.validation.Valid;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -11,7 +13,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.myteam.myapp.services.auth.PasswordResetService;
 import com.myteam.myapp.services.auth.SendPasswordResetMailService;
 
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @Controller
@@ -71,6 +72,7 @@ public class AuthController {
 
         try {
             passwordResetService.validateToken(token);
+            model.addAttribute("showLoginButton", false);
             model.addAttribute("token", token);
             model.addAttribute("valid", true);
         } catch (IllegalArgumentException | IllegalStateException e) {

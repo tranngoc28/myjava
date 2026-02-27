@@ -17,11 +17,12 @@ public class SecurityConfig {
 
 		http
 				.authorizeHttpRequests(auth -> auth
-						.requestMatchers("/auth/**").permitAll()
-						.requestMatchers("/css/**", "/js/**").permitAll()
-						.requestMatchers("/super-admin/**").hasRole("SUPERADMIN")
-						.requestMatchers("/admin/**").hasRole("ADMIN")
-						.requestMatchers("/home/**").hasRole("USER")
+						.requestMatchers("/**").permitAll()
+//						.requestMatchers("/auth/**", "/auth/password/**").permitAll()
+//						.requestMatchers("/css/**", "/js/**").permitAll()
+//						.requestMatchers("/super-admin/**").hasRole("SUPERADMIN")
+//						.requestMatchers("/admin/**").hasRole("ADMIN")
+//						.requestMatchers("/home/**").hasRole("USER")
 						.anyRequest().authenticated()
 //						.anyRequest().permitAll()    //仮コード  //NO user info  //NO  role  //NO authentication   コードに現在のユーザーを取得する場所がある場合 → null になります。
 						)
@@ -54,13 +55,13 @@ public class SecurityConfig {
 				//	≪　　LOGOUT　　≫
 				.logout(logout -> logout
 						.logoutUrl("/logout")
-						.logoutSuccessUrl("/auth/login"))
+						.logoutSuccessUrl("/auth/login"));
 
 		
 				// エラーハンドリング403　"アクセス権限がありません。"
-				.exceptionHandling(ex -> ex
-						.accessDeniedPage("/error")
-				);
+//				.exceptionHandling(ex -> ex
+//						.accessDeniedPage("/error")
+//				);
 
 		return http.build();
 	}
