@@ -40,7 +40,7 @@ create table password_reset_tokens (
   id INT not null AUTO_INCREMENT comment 'URL番号'
   , user_id INT not null comment 'ユーザー番号'
   , token VARCHAR(255) not null comment 'トークン'
-  , expired_at TIME not null comment '有効期限'
+  , expired_at DATETIME not null comment '有効期限'
   , used_flg BOOLEAN default false not null comment '使用状況'
   , created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP comment '登録日'
   , constraint password_reset_tokens_PKC primary key (id)
@@ -88,7 +88,7 @@ create table responses (
   , survey_id INT not null comment 'アンケート番号'
   , user_id INT not null comment 'ユーザー番号'
   , status VARCHAR(20) default 'draft' not null comment '状態'
-  , submitted_at TIME comment '回答日'
+  , submitted_at DATETIME comment '回答日'
   , constraint responses_PKC primary key (response_id)
 ) comment '回答記録(responses)' ;
 
@@ -100,7 +100,7 @@ create table survey_users (
   , user_id INT not null comment 'ユーザー番号'
   , survey_role VARCHAR(30) not null comment '権限'
   , mail_sent_flg  BOOLEAN default false not null comment 'メール送信'
-  , mail_sent_at TIME comment '送信日'
+  , mail_sent_at DATETIME comment '送信日'
   , confirmed_flg  BOOLEAN default false not null comment 'ユーザー確定'
   , created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP comment '登録日'
   , constraint survey_users_PKC primary key (survey_user_id)
@@ -112,8 +112,8 @@ create table surveys (
   survey_id INT not null AUTO_INCREMENT comment 'アンケート番号'
   , title VARCHAR(255) comment 'アンケート名'
   , description TEXT comment '説明分'
-  , respondent_start_at TIME comment '開始日'
-  , respondent_end_at TIME comment '終了日'
+  , respondent_start_at DATETIME comment '開始日'
+  , respondent_end_at DATETIME comment '終了日'
   , status VARCHAR(30) not null comment '状態'
   , created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP comment '登録日'
   , constraint surveys_PKC primary key (survey_id)

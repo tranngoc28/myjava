@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>メール入力</title>
+</head>
+
+<body>
+
+	<form th:action="@{email}" method="post">メールアドレス
+		<input type="email" id="emailInput" name="email" placeholder="メールアドレス入力ください" th:value="${email}"
+			data-mailsent="[[${mailSent}]]" required>
+		<br><br>
+
+		<button type="submit" id="sendBtn" th:style="${mailSent} ? 'display:none' : 'display:inline-block'">
+			次へ
+		</button>
+
+
+
+		<p id="error" th:style="${errorMessage} ? 'display:block;color:red;' : 'display:none'">
+			<span th:text="${errorMessage}"></span>
+		</p>
+
+		<div id="mailSentArea" th:style="${mailSent} ? 'display:block' : 'display:none'">
+
+			<p>
+				パスワード設計用のメールを送信いたしました。<br>
+				メールをご確認のうえ、記載されているURLからパスワードを設計してください。
+			</p>
+
+			<button type="submit" id="resendBtn">
+				メール再送信する
+			</button>
+		</div>
+	</form>
+</body>
+
+<script>
+	document.addEventListener("DOMContentLoaded", () => {
+		const emailInput = document.getElementById("emailInput");
+		const sendBtn = document.getElementById("sendBtn");
+		const mailSentArea = document.getElementById("mailSentArea");
+		const error = document.getElementById("error");
+
+		function resetState() {
+			sendBtn.style.display = "inline-block";
+			mailSentArea.style.display = "none";
+			if (error) error.style.display = "none";
+		}
+
+		emailInput.addEventListener("focus", resetState);
+		emailInput.addEventListener("input", resetState);
+	});
+</script>
+
+</html>

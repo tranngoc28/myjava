@@ -17,6 +17,7 @@ public class SecurityConfig {
 
 		http
 				.authorizeHttpRequests(auth -> auth
+						.requestMatchers("/auth/**").permitAll()
 //						.requestMatchers("/login", "/login-process").permitAll()
 						.requestMatchers("/css/**", "/js/**").permitAll()
 //						.requestMatchers("/super-admin/**").hasRole("SUPERADMIN")
@@ -32,11 +33,11 @@ public class SecurityConfig {
 	 //仮コード			
 	
 //				.formLogin(form -> form
-//						.loginPage("/login")
+//						.loginPage("/auth/login")
 //						.loginProcessingUrl("/login-process")
 //						.usernameParameter("email")
 //						.passwordParameter("password")
-//						.failureUrl("/login?error")
+//						.failureUrl("/auth/login?error")
 //
 //						.successHandler((request, response, authentication) -> {
 //							var authorities = authentication.getAuthorities();

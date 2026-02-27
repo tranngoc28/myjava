@@ -1,7 +1,5 @@
 package com.myteam.myapp.entity;
 
-
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -10,14 +8,14 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-
 import lombok.Getter;
 import lombok.Setter;
 
-@Entity
-@Table(name = "users")
 @Getter
 @Setter
+@Entity
+@Table(name = "users")
+
 public class User {
 
 	@Id
@@ -32,7 +30,6 @@ public class User {
 	@Column(name = "password_hash")
 	private String passwordHash;
 
-
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false)
 	private Role role;
@@ -40,8 +37,9 @@ public class User {
 	@Column(name = "deleted_flg", nullable = false)
 	private boolean deletedFlg = false;
 
+	protected User() {
+	}
 
 	public enum Role {
 		USER, ADMIN, SUPERADMIN
-	}
-}
+	}}
