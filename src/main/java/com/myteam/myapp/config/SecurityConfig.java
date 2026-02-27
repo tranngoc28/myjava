@@ -31,30 +31,12 @@ public class SecurityConfig {
 //		
 	 //仮コード			
 	
-//				.formLogin(form -> form
-//						.loginPage("/auth/login")
-//						.loginProcessingUrl("/login-process")
-//						.usernameParameter("email")
-//						.passwordParameter("password")
-//						.failureUrl("/auth/login?error")
-//
-//						.successHandler((request, response, authentication) -> {
-//							var authorities = authentication.getAuthorities();
-//							if (authorities.stream().anyMatch(a -> a.getAuthority().equals("ROLE_SUPERADMIN") ||
-//									a.getAuthority().equals("ROLE_ADMIN"))) {
-//								response.sendRedirect("/surveys");
-//							} else {
-//								response.sendRedirect("/home");
-//							}
-//
-//						})
-//
-//						.permitAll())
-//
-//				//	≪　　LOGOUT　　≫
-//				.logout(logout -> logout
-//						.logoutUrl("/logout")
-//						.logoutSuccessUrl("/login"))
+				.formLogin(form -> form
+						.loginPage("/auth/login")
+						.loginProcessingUrl("/login-process")
+						.usernameParameter("email")
+						.passwordParameter("password")
+						.failureUrl("/auth/login?error")
 
 						.successHandler((request, response, authentication) -> {
 							var authorities = authentication.getAuthorities();
@@ -72,8 +54,9 @@ public class SecurityConfig {
 				//	≪　　LOGOUT　　≫
 				.logout(logout -> logout
 						.logoutUrl("/logout")
-						.logoutSuccessUrl("/login"))
+						.logoutSuccessUrl("/auth/login"))
 
+		
 				// エラーハンドリング403　"アクセス権限がありません。"
 				.exceptionHandling(ex -> ex
 						.accessDeniedPage("/error")
