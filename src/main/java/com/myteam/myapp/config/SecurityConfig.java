@@ -17,7 +17,7 @@ public class SecurityConfig {
 
 		http
 				.authorizeHttpRequests(auth -> auth
-						.requestMatchers("/login", "/login-process").permitAll()
+						.requestMatchers("/auth/**").permitAll()
 						.requestMatchers("/css/**", "/js/**").permitAll()
 						.requestMatchers("/super-admin/**").hasRole("SUPERADMIN")
 						.requestMatchers("/admin/**").hasRole("ADMIN")
@@ -31,12 +31,30 @@ public class SecurityConfig {
 //		
 	 //仮コード			
 	
-				.formLogin(form -> form
-						.loginPage("/login")
-						.loginProcessingUrl("/login-process")
-						.usernameParameter("email")
-						.passwordParameter("password")
-						.failureUrl("/login?error")
+//				.formLogin(form -> form
+//						.loginPage("/auth/login")
+//						.loginProcessingUrl("/login-process")
+//						.usernameParameter("email")
+//						.passwordParameter("password")
+//						.failureUrl("/auth/login?error")
+//
+//						.successHandler((request, response, authentication) -> {
+//							var authorities = authentication.getAuthorities();
+//							if (authorities.stream().anyMatch(a -> a.getAuthority().equals("ROLE_SUPERADMIN") ||
+//									a.getAuthority().equals("ROLE_ADMIN"))) {
+//								response.sendRedirect("/surveys");
+//							} else {
+//								response.sendRedirect("/home");
+//							}
+//
+//						})
+//
+//						.permitAll())
+//
+//				//	≪　　LOGOUT　　≫
+//				.logout(logout -> logout
+//						.logoutUrl("/logout")
+//						.logoutSuccessUrl("/login"))
 
 						.successHandler((request, response, authentication) -> {
 							var authorities = authentication.getAuthorities();
