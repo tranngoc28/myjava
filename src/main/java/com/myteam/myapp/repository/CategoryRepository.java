@@ -16,7 +16,7 @@ public interface CategoryRepository extends JpaRepository<Category, Integer> {
 			    SELECT c
 			    FROM Category c
 			    LEFT JOIN FETCH c.question q
-			    WHERE c.survey.Id = :surveyId
+			    WHERE c.survey.surveyId = :surveyId
 			""")
 	List<Category> findCategoriesWithQuestions(@Param("surveyId") Integer surveyId);
 }

@@ -1,62 +1,69 @@
 package com.myteam.myapp.config;
 
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
-@Configuration //Báo cho Spring biết đây là class cấu hình (config class)
-@EnableWebSecurity //Kích hoạt Spring Security
+//@Configuration
+//@EnableWebSecurity
 public class SecurityConfig {
 
 	@Bean
-	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception { //HttpSecurity là Object dùng để cấu hình bảo mật cho các HTTP request
+	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
 		http
-				.csrf(csrf -> csrf.disable())
-				.authorizeHttpRequests(auth -> auth
-						.anyRequest().permitAll())
+		
+		.csrf(csrf -> csrf.disable())
+        .authorizeHttpRequests(auth -> auth
+            .anyRequest().permitAll()
+        );
+//				.authorizeHttpRequests(auth -> auth
+//						.requestMatchers("/auth/**").permitAll()
+//						.requestMatchers("/auth/password/**").permitAll()
+//						.requestMatchers("/surveys/**").permitAll()
+//						.requestMatchers("/login", "/login-process").permitAll()
+//						.requestMatchers("/css/**", "/js/**").permitAll()
+//						.requestMatchers("/super-admin/**").hasRole("SUPERADMIN")
+//						.requestMatchers("/admin/**").hasRole("ADMIN")
+//						.requestMatchers("/home/**").hasRole("USER")
+//						.anyRequest().authenticated())
 
-				.formLogin(form -> form
-						.loginPage("/login") // cho biết Trang login của tôi là GET /login không dùng form mặc định
-						.loginProcessingUrl("/login-process") // dẫn đến ULR này để thực hiện authenticate
-						.usernameParameter("email") //trong Spring Security mặc định tìm username và password nên mình phải nói cho nó biết username nó tìm đang là email
-						.passwordParameter("password")// không cần ghi cũng đc
-						.failureUrl("/login?error") // lỗi thì trả về đây
-				//						.defaultSuccessUrl("/home", true) //bỏ vì sau đăng nhập thành công tất cả vào home là sai
+//				.formLogin(form -> form
+//						.loginPage("/login")
+//						.loginProcessingUrl("/login-process")
+//						.usernameParameter("email")
+//						.passwordParameter("password")
+//						.failureUrl("/login?error")
+//
+//						.successHandler((request, response, authentication) -> {
+//							var authorities = authentication.getAuthorities();
+//							if (authorities.stream().anyMatch(a -> a.getAuthority().equals("ROLE_SUPERADMIN") ||
+//									a.getAuthority().equals("ROLE_ADMIN"))) {
+//								response.sendRedirect("/surveys");
+//							} else {
+//								response.sendRedirect("/home");
+//							}
+//
+//						})
+//
+//						.permitAll())
 
-				//						.successHandler((request, response, authentication) -> { //Biến authentication được Spring tạo sau khi login thành công, nhờ có CustomUserDetailsService trả về UserDetails
-				//
-				//							var authorities = authentication.getAuthorities(); // lấy danh sách role
-				//
-				//							if (authorities.stream().anyMatch(a -> a.getAuthority().equals("ROLE_SUPERADMIN") ||
-				//									a.getAuthority().equals("ROLE_ADMIN"))) {
-				//								response.sendRedirect("/surveys");
-				//							} else {
-				//								response.sendRedirect("/home");
-				//							}
-				//
-				//						})
-
-				)
-
-				.logout(logout -> logout
-						.logoutUrl("/logout")
-						.logoutSuccessUrl("/login"))
-
-				//không đủ role Security sẽ forward về /error với mess "アクセス権限がありません。"
-				// trường hợp login rồi nhưng không đủ role đưa tới error.html
-				.exceptionHandling(ex -> ex
-						.accessDeniedPage("/error"));
+				//	≪　　LOGOUT　　≫
+//				.logout(logout -> logout
+//						.logoutUrl("/logout")
+//						.logoutSuccessUrl("/login"))
+//
+//				// エラーハンドリング403　"アクセス権限がありません。"
+//				.exceptionHandling(ex -> ex
+//						.accessDeniedPage("/error"));
 
 		return http.build();
 	}
 
-	@Bean // mã hóa pw khi đăng ký so sánh pw khi login
-	public PasswordEncoder passwordEncoder() { //PasswordEncoder là mã hóa mk
+	@Bean
+	public PasswordEncoder passwordEncoder() {
 		return new BCryptPasswordEncoder();
 	}
 }

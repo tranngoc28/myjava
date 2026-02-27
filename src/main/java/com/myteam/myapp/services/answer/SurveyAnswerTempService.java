@@ -1,5 +1,7 @@
 package com.myteam.myapp.services.answer;
 
+import jakarta.transaction.Transactional;
+
 import org.springframework.stereotype.Service;
 
 import com.myteam.myapp.entity.Response;
@@ -9,7 +11,6 @@ import com.myteam.myapp.repository.ResponseAnswerRepository;
 import com.myteam.myapp.repository.ResponseRepository;
 import com.myteam.myapp.repository.SurveyRepository;
 
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -51,9 +52,9 @@ public class SurveyAnswerTempService {
 		//一時保存
 		ResponseAnswer answer = responseAnswerRepository
 				.findByResponseIdAndQuestionId(
-						response.getId(), questionId)
+						response.getResponseId(), questionId)
 				.orElse(ResponseAnswer.builder()
-						.responseId(response.getId())
+						.responseId(response.getResponseId())
 						.questionId(questionId)
 						.build());
 

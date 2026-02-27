@@ -3,6 +3,8 @@ package com.myteam.myapp.services.answer;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import jakarta.transaction.Transactional;
+
 import org.springframework.stereotype.Service;
 
 import com.myteam.myapp.entity.Question;
@@ -13,7 +15,6 @@ import com.myteam.myapp.repository.ResponseAnswerRepository;
 import com.myteam.myapp.repository.ResponseRepository;
 import com.myteam.myapp.repository.SurveyRepository;
 
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -56,7 +57,7 @@ public class SurveyAnswerSubmitService {
 		List<Question> requiredQuestions = questionRepository.findRequiredQuestionsBySurveyId(surveyId);
 		for (Question q : requiredQuestions) {
 			boolean answered = responseAnswerRepository
-					.findByResponseIdAndQuestionId(response.getId(), q.getId())
+					.findByResponseIdAndQuestionId(response.getResponseId(), q.getQuestionId())
 					.isPresent();
 			if (!answered) {
 				throw new RuntimeException("未回答の必須質問があります");

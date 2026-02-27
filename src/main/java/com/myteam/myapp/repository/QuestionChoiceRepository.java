@@ -14,7 +14,7 @@ public interface QuestionChoiceRepository extends JpaRepository<QuestionChoice, 
 	@Query("""
 			    SELECT ch
 			    FROM QuestionChoice ch
-			    WHERE ch.question.Id IN :questionIds
+			    WHERE ch.question.questionId IN :questionIds
 			    AND ch.deletedFlg = false
 			""")
 	List<QuestionChoice> findByQuestionIds(@Param("questionIds") List<Integer> questionIds);

@@ -15,6 +15,7 @@ import lombok.Setter;
 @Setter
 @Entity
 @Table(name = "users")
+
 public class User {
 
 	@Id
@@ -29,11 +30,6 @@ public class User {
 	@Column(name = "password_hash")
 	private String passwordHash;
 
-	//	private String role; // super_admin / admin / user
-	public enum Role {
-		ADMIN, SUPER_ADMIN, USER
-	}
-
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false)
 	private Role role;
@@ -44,4 +40,6 @@ public class User {
 	protected User() {
 	}
 
-}
+	public enum Role {
+		USER, ADMIN, SUPERADMIN
+	}}
