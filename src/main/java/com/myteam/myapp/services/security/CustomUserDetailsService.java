@@ -1,4 +1,4 @@
-package com.myteam.myapp.service.security;
+package com.myteam.myapp.services.security;
 
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;

@@ -3,8 +3,6 @@ package com.myteam.myapp.repository;
 import java.time.Instant;
 import java.util.List;
 
-import jakarta.transaction.Transactional;
-
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -12,6 +10,8 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import com.myteam.myapp.entity.SurveyUser;
+
+import jakarta.transaction.Transactional;
 
 @Repository
 public interface SurveyUserRepository extends JpaRepository<SurveyUser, Integer> {
