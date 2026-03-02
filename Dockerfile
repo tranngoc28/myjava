@@ -1,7 +1,10 @@
+FROM maven:3.9.9-eclipse-temurin-21
 
-
-# 1️⃣ Build stage
-FROM maven:3.9.9-eclipse-temurin-21 AS builder
 WORKDIR /app
 
-CMD ["mvn", "spring-boot:run"]
+COPY pom.xml .
+RUN mvn dependency:go-offline
+
+COPY . .
+
+EXPOSE 8080 5005
