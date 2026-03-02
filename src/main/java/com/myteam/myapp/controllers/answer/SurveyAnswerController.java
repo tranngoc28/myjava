@@ -1,5 +1,6 @@
 package com.myteam.myapp.controllers.answer;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -33,20 +34,27 @@ public class SurveyAnswerController {
 	private final SurveyAnswerSubmitService surveyAnswerSubmitService;
 
 	@GetMapping("/{survey_id}/overview")
-    public String getSurveyOverview(
-            @PathVariable("survey_id") Integer surveyId,
-            Model model) {
+	public String getSurveyOverview(
+	        @PathVariable("survey_id") Integer surveyId,
+	        @AuthenticationPrincipal CustomUserDetails user,
+	        Model model) {
 
-        Survey survey = surveyOverviewService.getSurveyInfo(surveyId);
+	    Survey survey = surveyOverviewService.getSurveyInfo(surveyId);
 
-        model.addAttribute("survey", survey);
+	    boolean answered = surveyOverviewService
+	            .hasUserAnswered(surveyId, user.getUserId());
 
-        return "surveys/overview";
-    }
+	    model.addAttribute("survey", survey);
+	    model.addAttribute("answered", answered);
+	    model.addAttribute("today", LocalDate.now());
+
+	    return "surveys/overview";
+	}
 
 	@GetMapping("/{survey_id}/questions")
     public String getSurveyQuestion(
             @PathVariable("survey_id") Integer surveyId,
+            @AuthenticationPrincipal CustomUserDetails user,
             Model model) {
 
         List<Category> categories = surveyQuestionService.getSurveyStructure(surveyId);

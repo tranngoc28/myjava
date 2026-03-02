@@ -1,10 +1,54 @@
 <!DOCTYPE html>
-<html>
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-<meta charset="UTF-8">
-<title>Insert title here</title>
+    <meta charset="UTF-8">
+    <title>アンケート概要</title>
 </head>
 <body>
+
+<h1 th:text="${survey.title}"></h1>
+
+<p th:text="${survey.description}"></p>
+
+<hr>
+
+<p>
+    <strong>開始日：</strong>
+    <span th:text="${survey.startDate}"></span>
+</p>
+
+<p>
+    <strong>終了日：</strong>
+    <span th:text="${survey.endDate}"></span>
+</p>
+
+<hr>
+
+<h3>回答状況：</h3>
+
+<!--  実施期間中 & 未回答 -->
+<p th:if="${today >= survey.startDate and today <= survey.endDate and !answered}">
+    受付中・まだ回答していません
+</p>
+
+<!--  実施期間中 & 回答済 -->
+<p th:if="${today >= survey.startDate and today <= survey.endDate and answered}">
+    受付終了・回答完了しました
+</p>
+
+<!--  実施期間終了後 -->
+<p th:if="${today > survey.endDate}">
+    受付終了・実施期間完了しました
+</p>
+
+<hr>
+
+<!-- 実施期間中のみ回答ボタン表示 -->
+<div th:if="${today >= survey.startDate and today <= survey.endDate}">
+    <a th:href="@{/surveys/{id}/questions(id=${survey.id})}">
+        回答する
+    </a>
+</div>
 
 </body>
 </html>

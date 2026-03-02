@@ -17,7 +17,7 @@ public class SecurityConfig {
 
 		http
 				.authorizeHttpRequests(auth -> auth
-						.requestMatchers("/auth/**","/auth/password/**").permitAll()
+						.requestMatchers("/auth/**").permitAll()
 						.requestMatchers("/css/**", "/js/**").permitAll()
 						.requestMatchers("/super-admin/**").hasRole("SUPERADMIN")
 						.requestMatchers("/admin/**").hasRole("ADMIN")

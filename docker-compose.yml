@@ -1,9 +1,9 @@
-
-
 services:
   db:
     image: mysql:8.0
     restart: always
+    env_file:
+    - .env
     environment:
       MYSQL_DATABASE: ${DB_NAME}
       MYSQL_USER: ${DB_USER}
@@ -35,9 +35,10 @@ services:
 
   mailhog:
     image: mailhog/mailhog
-    container_name: mailhog
+    restart: always
     ports:
       - "1025:1025"  
       - "8025:8025"  
+
 volumes:
   db_data:
