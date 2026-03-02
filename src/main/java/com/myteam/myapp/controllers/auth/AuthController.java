@@ -72,7 +72,6 @@ public class AuthController {
 
         try {
             passwordResetService.validateToken(token);
-            model.addAttribute("showLoginButton", false);
             model.addAttribute("token", token);
             model.addAttribute("valid", true);
         } catch (IllegalArgumentException | IllegalStateException e) {
