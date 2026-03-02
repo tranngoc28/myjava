@@ -1,6 +1,6 @@
 package com.myteam.myapp.controllers.answer;
 
-import java.time.LocalDate;
+import java.time.Instant;
 import java.util.List;
 
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -46,7 +46,7 @@ public class SurveyAnswerController {
 
 	    model.addAttribute("survey", survey);
 	    model.addAttribute("answered", answered);
-	    model.addAttribute("today", LocalDate.now());
+	    model.addAttribute("today", Instant.now());
 
 	    return "surveys/overview";
 	}
