@@ -40,4 +40,5 @@ src/main/resources/application-local.yml
 # Local environment file
 .env
 src/main/resources/application-local.yml
+/survey-system-/src/main/resources/application-local.yml
 git rm --cached src/main/resources/application-local.yml
