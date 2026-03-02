@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ログイン</title>
+</head>
+<body>
+
+<h1>ログイン</h1>
+
+<!--<form th:action="@{/login-process}" method="post" th:object="${loginForm}">-->
+	<form th:action="@{/auth/login}" method="post" th:object="${loginForm}">
+
+    <!-- エラーメッセージ -->    
+    <!-- Validation errors -->
+    <div th:if="${#fields.hasErrors('*')}">
+        <ul>
+            <li th:each="err : ${#fields.errors('*')}"
+                th:text="${err}"></li>
+        </ul>
+    </div>
+
+    <!-- Authentication error -->
+    <div th:if="${param.error}">
+        メールアドレスまたはパスワードが正しくありません。
+    </div>
+
+
+    <!-- メールアドレス -->
+    <div>
+        <input type="text" th:field="*{email}">
+    </div>
+
+    <!-- パスワード -->
+   <div>
+        <input type="password" th:field="*{password}">
+    </div>
+   
+    <!-- ログインボタン -->
+    <button type="submit">ログイン</button>
+
+</form>
+
+<!-- パスワード未設定・忘れた方 -->
+<div>
+    <a href="/password/email">
+        パスワードを未設定の方・忘れた方はこちら
+    </a>
+</div>
+
+<script>
+    function togglePassword() {
+        const passwordInput = document.getElementById("password");
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+        } else {
+            passwordInput.type = "password";
+        }
+    }
+</script>
+
+</body>
+</html>
