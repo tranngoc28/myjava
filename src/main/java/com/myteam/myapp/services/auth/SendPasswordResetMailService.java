@@ -29,12 +29,21 @@ public class SendPasswordResetMailService {
 		if (email == null || email.isBlank()) {
 			throw new IllegalArgumentException("メールアドレスを入力してください。");
 		}
+		// check length
+		if (email.length() > 255) {
+			throw new IllegalArgumentException("メールアドレスは255文字以内で入力してください。");
+		}
+		// check format
+	    String emailRegex = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$";
+	    if (!email.matches(emailRegex)) {
+	        throw new IllegalArgumentException("メールアドレスの形式が正しくありません。");
+	    }
 
-		// 2️ check user
+		//  check user
 		User user = userRepository.findByEmail(email)
 				.orElseThrow(() -> new IllegalArgumentException("このメールアドレスは登録されていません。"));
 
-		// 3 check token use
+		//  check token use
 		List<PasswordResetToken> oldTokens = tokenRepository.findByUserId(user.getUserId());
 
 		for (PasswordResetToken oldToken : oldTokens) {
@@ -43,19 +52,19 @@ public class SendPasswordResetMailService {
 			}
 		}
 
-		// 4 generate token
+		//  generate token
 		// time-zone=UTCのため、9時間と有効期限の30分を追加してdbに保存する
 		String token = UUID.randomUUID().toString();
 		Instant expiredAt = Instant.now().plus(30, ChronoUnit.MINUTES);
 
-		// 5 save DB
+		//  save DB
 		PasswordResetToken entity = new PasswordResetToken(
 				user.getUserId(),
 				token,
 				expiredAt);
 		tokenRepository.save(entity);
 
-		// 6 send mail
+		//  send mail
 		String subject = "パスワード再設定のご案内";
 		String body = "以下のリンクをクリックしてパスワードを設定してください。\n\n" +
 				"http://localhost:8080/auth/password?token=" + token + "\n\n" +

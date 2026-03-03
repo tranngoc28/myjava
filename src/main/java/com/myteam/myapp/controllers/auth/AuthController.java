@@ -72,6 +72,7 @@ public class AuthController {
 
         try {
             passwordResetService.validateToken(token);
+            model.addAttribute("showLoginButton", false);
             model.addAttribute("token", token);
             model.addAttribute("valid", true);
         } catch (IllegalArgumentException | IllegalStateException e) {
@@ -89,14 +90,9 @@ public class AuthController {
                                 @RequestParam String confirmPassword,
                                 Model model) {
 
-        if (newPassword == null || !newPassword.equals(confirmPassword)) {
-            model.addAttribute("errorMessage", "パスワードが一致しません。");
-            model.addAttribute("token", token);
-            return "auth/password";
-        }
 
         try {
-            passwordResetService.resetPassword(token, newPassword);
+            passwordResetService.resetPassword(token, newPassword,confirmPassword);
           
             model.addAttribute("successMessage",
                     "パスワードが更新されました。");

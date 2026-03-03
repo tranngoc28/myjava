@@ -64,19 +64,47 @@ public class PasswordResetService {
 				.orElse(true);
 	}
 
-	public void resetPassword(String token, String newPassword) {
+	
+	public void resetPassword(String token,
+			String newPassword,
+			String confirmPassword) {
+
+		validatePassword(newPassword, confirmPassword);
+
 		PasswordResetToken resetToken = validateToken(token);
 
 		User user = userRepository.findById(resetToken.getUserId())
 				.orElseThrow(() -> new IllegalStateException("ユーザー存在しません。"));
 
-		//		user.setPasswordHash(PasswordHashUtil.hash(newPassword));//util
 		user.setPasswordHash(passwordEncoder.encode(newPassword));
-		System.out.println("Password encoded");
 		userRepository.save(user);
-		System.out.println("User saved");
 
 		resetToken.setUsedFlg(true);
 		passwordResetTokenRepository.save(resetToken);
+	}
+
+	private void validatePassword(String password, String confirmPassword) {
+
+		if (password == null || password.isBlank()) {
+			throw new IllegalArgumentException("パスワードを入力してください。");
+		}
+
+		if (confirmPassword == null || confirmPassword.isBlank()) {
+			throw new IllegalArgumentException("確認用パスワードを入力してください。");
+		}
+
+		if (!password.equals(confirmPassword)) {
+			throw new IllegalArgumentException("パスワードが一致しません。");
+		}
+
+		if (password.length() < 8 || password.length() > 20) {
+			throw new IllegalArgumentException(
+					"パスワードは8文字〜20文字以内で入力してください。");
+		}
+
+		if (!password.matches("^[A-Za-z0-9!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>/?]+$")) {
+			throw new IllegalArgumentException(
+					"パスワードは英大文字、英小文字、数字または記号のみで入力してください。");
+		}
 	}
 }
