@@ -1,4 +1,6 @@
 package com.myteam.myapp.controllers.auth;
+import jakarta.validation.Valid;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -11,7 +13,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.myteam.myapp.services.auth.PasswordResetService;
 import com.myteam.myapp.services.auth.SendPasswordResetMailService;
 
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @Controller
@@ -76,8 +77,10 @@ public class AuthController {
             model.addAttribute("valid", true);
         } catch (IllegalArgumentException | IllegalStateException e) {
         	e.printStackTrace(); 
+         model.addAttribute("showLoginButton", false);
             model.addAttribute("errorMessage", "Error: " + e.getMessage());
         }
+       
 
         return "auth/password";
     }
@@ -89,14 +92,9 @@ public class AuthController {
                                 @RequestParam String confirmPassword,
                                 Model model) {
 
-        if (newPassword == null || !newPassword.equals(confirmPassword)) {
-            model.addAttribute("errorMessage", "パスワードが一致しません。");
-            model.addAttribute("token", token);
-            return "auth/password";
-        }
 
         try {
-            passwordResetService.resetPassword(token, newPassword);
+            passwordResetService.resetPassword(token, newPassword,confirmPassword);
           
             model.addAttribute("successMessage",
                     "パスワードが更新されました。");
@@ -107,6 +105,7 @@ public class AuthController {
         } catch (Exception e) {
             model.addAttribute("errorMessage", e.getMessage());
             model.addAttribute("token", token);
+            model.addAttribute("showLoginButton", false);
             return "auth/password";
         }
     }

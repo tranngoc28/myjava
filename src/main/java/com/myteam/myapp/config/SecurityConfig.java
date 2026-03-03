@@ -33,25 +33,25 @@ public class SecurityConfig {
 //		
 	 //仮コード			
 	
-				.formLogin(form -> form
-						.loginPage("/auth/login")
-						.loginProcessingUrl("/login-process")
-						.usernameParameter("email")
-						.passwordParameter("password")
-						.failureUrl("/auth/login?error")
-
-						.successHandler((request, response, authentication) -> {
-							var authorities = authentication.getAuthorities();
-							if (authorities.stream().anyMatch(a -> a.getAuthority().equals("ROLE_SUPERADMIN") ||
-									a.getAuthority().equals("ROLE_ADMIN"))) {
-								response.sendRedirect("/surveys");
-							} else {
-								response.sendRedirect("/home");
-							}
-
-						})
-
-						.permitAll())
+//				.formLogin(form -> form
+//						.loginPage("/auth/login")
+//						.loginProcessingUrl("/login-process")
+//						.usernameParameter("email")
+//						.passwordParameter("password")
+//						.failureUrl("/auth/login?error")
+//
+//						.successHandler((request, response, authentication) -> {
+//							var authorities = authentication.getAuthorities();
+//							if (authorities.stream().anyMatch(a -> a.getAuthority().equals("ROLE_SUPERADMIN") ||
+//									a.getAuthority().equals("ROLE_ADMIN"))) {
+//								response.sendRedirect("/surveys");
+//							} else {
+//								response.sendRedirect("/home");
+//							}
+//
+//						})
+//
+//						.permitAll())
 
 				//	≪　　LOGOUT　　≫
 				.logout(logout -> logout
