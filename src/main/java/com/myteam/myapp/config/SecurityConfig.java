@@ -21,9 +21,10 @@ public class SecurityConfig {
 						.requestMatchers("/auth/**", "/auth/password/**").permitAll()
 						.requestMatchers("/surveys/**").permitAll()
 						.requestMatchers("/css/**", "/js/**").permitAll()
-						.requestMatchers("/super-admin/**").hasRole("SUPERADMIN")
-						.requestMatchers("/admin/**").hasRole("ADMIN")
-						.requestMatchers("/home/**").hasRole("USER")
+//						.requestMatchers("/super-admin/**").hasRole("SUPERADMIN")
+//						.requestMatchers("/admin/**").hasRole("ADMIN")
+//						.requestMatchers("/home/**").hasRole("USER")
+//						.requestMatchers("/surveys/**").hasRole("USER")
 						.anyRequest().authenticated()
 //						.anyRequest().permitAll()    //仮コード  //NO user info  //NO  role  //NO authentication   コードに現在のユーザーを取得する場所がある場合 → null になります。
 						)
@@ -33,23 +34,23 @@ public class SecurityConfig {
 //		
 	 //仮コード			
 	
-//				.formLogin(form -> form
-//						.loginPage("/auth/login")
-//						.loginProcessingUrl("/login-process")
-//						.usernameParameter("email")
-//						.passwordParameter("password")
-//						.failureUrl("/auth/login?error")
-//
-//						.successHandler((request, response, authentication) -> {
-//							var authorities = authentication.getAuthorities();
-//							if (authorities.stream().anyMatch(a -> a.getAuthority().equals("ROLE_SUPERADMIN") ||
-//									a.getAuthority().equals("ROLE_ADMIN"))) {
-//								response.sendRedirect("/surveys");
-//							} else {
-//								response.sendRedirect("/home");
-//							}
-//
-//						})
+				.formLogin(form -> form
+						.loginPage("/auth/login")
+						.loginProcessingUrl("/login-process")
+						.usernameParameter("email")
+						.passwordParameter("password")
+						.failureUrl("/auth/login?error")
+
+						.successHandler((request, response, authentication) -> {
+							var authorities = authentication.getAuthorities();
+							if (authorities.stream().anyMatch(a -> a.getAuthority().equals("ROLE_SUPERADMIN") ||
+									a.getAuthority().equals("ROLE_ADMIN"))) {
+								response.sendRedirect("/surveys");
+							} else {
+								response.sendRedirect("/home");
+							}
+
+						}))
 //
 //						.permitAll())
 

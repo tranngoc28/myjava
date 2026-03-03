@@ -1,6 +1,5 @@
 package com.myteam.myapp.controllers.answer;
 
-import java.time.Instant;
 import java.util.List;
 
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -15,6 +14,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.myteam.myapp.entity.Category;
 import com.myteam.myapp.entity.Survey;
+import com.myteam.myapp.exception.BusinessException;
 import com.myteam.myapp.services.answer.SurveyAnswerSubmitService;
 import com.myteam.myapp.services.answer.SurveyAnswerTempService;
 import com.myteam.myapp.services.answer.SurveyOverviewService;
@@ -35,95 +35,80 @@ public class SurveyAnswerController {
 
 	@GetMapping("/{survey_id}/overview")
 	public String getSurveyOverview(
-	        @PathVariable("survey_id") Integer surveyId,
-	        @AuthenticationPrincipal CustomUserDetails user,
-	        Model model) {
+			@AuthenticationPrincipal CustomUserDetails user,
+			Model model) {
 
-	    Survey survey = surveyOverviewService.getSurveyInfo(surveyId);
+		Survey survey = surveyOverviewService
+				.getSurveyInfo(user.getUserId());
 
-	    boolean answered = surveyOverviewService
-	            .hasUserAnswered(surveyId, user.getUserId());
+		boolean answered = surveyOverviewService
+				.hasUserAnswered(
+						survey.getSurveyId(),
+						user.getUserId());
 
-	    model.addAttribute("survey", survey);
-	    model.addAttribute("answered", answered);
-	    model.addAttribute("today", Instant.now());
+		boolean isFinalized = "AGGREGATED".equals(survey.getStatus()) || "CLOSED".equals(survey.getStatus());
+		boolean isOpen = "OPEN".equals(survey.getStatus());
+		 if (!isOpen && !isFinalized) {
+		        throw new BusinessException(
+		                "アンケート状態が不正です",
+		                BusinessException.ErrorType.PAGE,
+		                null
+		        );
+		    }
 
-	    return "surveys/overview";
+		model.addAttribute("survey", survey);
+		model.addAttribute("answered", answered);
+		model.addAttribute("isFinalized", isFinalized);
+		model.addAttribute("isOpen", isOpen);
+
+		return "surveys/overview";
 	}
 
 	@GetMapping("/{survey_id}/questions")
-    public String getSurveyQuestion(
-            @PathVariable("survey_id") Integer surveyId,
-            @AuthenticationPrincipal CustomUserDetails user,
-            Model model) {
+	public String getSurveyQuestion(
+			@PathVariable("survey_id") Integer surveyId,
+			@AuthenticationPrincipal CustomUserDetails user,
+			Model model) {
 
-        List<Category> categories = surveyQuestionService.getSurveyStructure(surveyId);
+		List<Category> categories = surveyQuestionService.getSurveyStructure(surveyId);
 
-        model.addAttribute("categories", categories);
-        model.addAttribute("surveyId", surveyId);
+		model.addAttribute("categories", categories);
+		model.addAttribute("surveyId", surveyId);
 
-        return "surveys/questions";
-    }
+		return "surveys/questions";
+	}
 
-//	@PostMapping("/{survey_id}/answers")
-//	public ResponseEntity<String> tempSave(
-//			@PathVariable("survey_id") Integer surveyId,
-//			@RequestParam Integer questionId,
-//			@RequestParam Integer choiceId,
-//			@AuthenticationPrincipal CustomUserDetails user) {
-//
-//		//Integer userId = 1;
-//		surveyAnswerTempService.saveTempAnswer(
-//				surveyId,
-//				user.getUserId(),
-//				questionId,
-//				choiceId);
-//		System.out.println(SecurityContextHolder.getContext().getAuthentication());
-//		return ResponseEntity.ok("一時保存成功");
-//	}
-//
-//	@PostMapping("/{survey_id}/submit")
-//	public ResponseEntity<String> submit(
-//			@PathVariable("survey_id") Integer surveyId,
-//			@AuthenticationPrincipal CustomUserDetails user) {
-//
-//		surveyAnswerSubmitService.submit(surveyId, user.getUserId());
-//
-//		return ResponseEntity.ok("送信成功");
-//	}
 	@PostMapping("/{survey_id}/answers")
-    public String tempSave(
-            @PathVariable("survey_id") Integer surveyId,
-            @RequestParam Integer questionId,
-            @RequestParam Integer choiceId,
-            @AuthenticationPrincipal CustomUserDetails user,
-            RedirectAttributes redirectAttributes) {
+	public String tempSave(
+			@PathVariable("survey_id") Integer surveyId,
+			@RequestParam Integer questionId,
+			@RequestParam Integer choiceId,
+			@AuthenticationPrincipal CustomUserDetails user,
+			RedirectAttributes redirectAttributes) {
 		Integer userId = 1;
-        surveyAnswerTempService.saveTempAnswer(
-                surveyId,
-//                user.getUserId(),
-                userId,
-                questionId,
-                choiceId
-        );
+		surveyAnswerTempService.saveTempAnswer(
+				surveyId,
+				//                user.getUserId(),
+				userId,
+				questionId,
+				choiceId);
 
-        redirectAttributes.addFlashAttribute("message", "一時保存成功");
+		redirectAttributes.addFlashAttribute("message", "一時保存成功");
 
-        return "redirect:/surveys/" + surveyId + "/questions";
-    }
+		return "redirect:/surveys/" + surveyId + "/questions";
+	}
 
-    
-    @PostMapping("/{survey_id}/submit")
-    public String submit(
-            @PathVariable("survey_id") Integer surveyId,
-            @AuthenticationPrincipal CustomUserDetails user,
-            RedirectAttributes redirectAttributes) {
+	@PostMapping("/{survey_id}/submit")
+	public String submit(
+			@PathVariable("survey_id") Integer surveyId,
+			@AuthenticationPrincipal CustomUserDetails user,
+			RedirectAttributes redirectAttributes) {
 
-        surveyAnswerSubmitService.submit(surveyId, user.getUserId());
+		surveyAnswerSubmitService.submit(surveyId, user.getUserId());
 
-        redirectAttributes.addFlashAttribute("message", "送信成功");
+		redirectAttributes.addFlashAttribute("message", "送信成功");
 
-        // Redirect về trang tổng quan sau khi submit
-        return "redirect:/surveys/" + surveyId + "/overview";
-    }
+		// Redirect về trang tổng quan sau khi submit
+		return "redirect:/surveys/" + surveyId + "/overview";
+	}
 }

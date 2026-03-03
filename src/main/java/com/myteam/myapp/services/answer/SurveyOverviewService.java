@@ -1,8 +1,10 @@
 package com.myteam.myapp.services.answer;
 
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import com.myteam.myapp.entity.Survey;
+import com.myteam.myapp.exception.BusinessException;
 import com.myteam.myapp.repository.ResponseRepository;
 import com.myteam.myapp.repository.SurveyRepository;
 
@@ -12,20 +14,22 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class SurveyOverviewService {
 
-	private final SurveyRepository surveyRepository;
-	private final ResponseRepository responseRepository;
+    private final SurveyRepository surveyRepository;
+    private final ResponseRepository responseRepository;
 
-	public Survey getSurveyInfo(Integer surveyId) {
+    public Survey getSurveyInfo(Integer userId) {
 
-        Survey survey = surveyRepository.findById(surveyId)
+        return surveyRepository
+                .findLatestSurveyByUserId(userId, PageRequest.of(0, 1))
+                .stream()
+                .findFirst()
                 .orElseThrow(() ->
-                        new RuntimeException("アンケートが存在しません"));
-
-        if (!"open".equals(survey.getStatus())) {
-            throw new RuntimeException("公開中のアンケートではありません");
-        }
-
-        return survey;
+                        new BusinessException(
+                                "アンケートが存在しません",
+                                BusinessException.ErrorType.PAGE,
+                                null
+                        )
+                );
     }
 
     public boolean hasUserAnswered(Integer surveyId, Integer userId) {
@@ -33,5 +37,6 @@ public class SurveyOverviewService {
         return responseRepository
                 .existsBySurveyIdAndUserId(surveyId, userId);
     }
+    
     
 }

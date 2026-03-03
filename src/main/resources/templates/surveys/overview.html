@@ -1,56 +1,71 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <meta charset="UTF-8">
-    <title>アンケート概要</title>
+	<meta charset="UTF-8">
+	<title>アンケート概要</title>
 </head>
+
 <body>
 
-<h1 th:text="${survey.title}"></h1>
+	<h1 th:text="${survey.title}"></h1>
 
-<p>
-    <strong>アンケート概要</strong>
-    <span th:text="${survey.description}"></span>
-</p>
-<hr>
+	<p>
+		<strong>アンケート概要</strong>
+		<span th:text="${survey.description}"></span>
+	</p>
+	<hr>
 
-<p>
-    <strong>開始日：</strong>
-    <span th:text="${survey.startDate}"></span>
-</p>
+	<p>
+		<strong>開始日：</strong>
+		<span th:text="${survey.respondentStartAt}"></span>
+	</p>
 
-<p>
-    <strong>終了日：</strong>
-    <span th:text="${survey.endDate}"></span>
-</p>
+	<p>
+		<strong>終了日：</strong>
+		<span th:text="${survey.respondentEndAt}"></span>
+	</p>
 
-<hr>
+	<hr>
 
-<h3>回答状況：</h3>
+	<h3>回答状況：</h3>
 
-<!--  実施期間中 & 未回答 -->
-<p th:if="${today >= survey.startDate and today <= survey.endDate and !answered}">
-   受付中<br>まだ、回答しません。<br>期間内に回答してください。
-</p>
+	<!--  実施期間中 & 未回答 -->
+	<!--	<p th:if="${today >= survey.respondentStartAt -->
+	<!--           and today <= survey.respondentEndAt -->
+	<!--           and !answered}">-->
+	<!--		受付中<br>まだ、回答しません。<br>期間内に回答してください。-->
+	<!--	</p>-->
+	<p th:if="${isOpen and !answered}">
+		受付中<br>まだ、回答しません。<br>期間内に回答してください。
+	</p>
+	<!--  実施期間中 & 回答済 -->
+	<!--	<p th:if="${today >= survey.respondentStartAt -->
+	<!--           and today <= survey.respondentEndAt -->
+	<!--           and answered}">-->
+	<!--		受付中<br>回答完了しました。-->
+	<!--	</p>-->
+	<p th:if="${isOpen and answered}">
+		受付中<br>回答完了しました。
+	</p>
 
-<!--  実施期間中 & 回答済 -->
-<p th:if="${today >= survey.startDate and today <= survey.endDate and answered}">
-   受付中<br>回答完了しました。
-</p>
+	<!--  実施期間終了後 -->
+	<!--	<p th:if="${today > survey.respondentEndAt}">-->
+	<!--		受付終了<br>回答期間外です-->
+	<!--	</p>-->
+	<p th:if="${isFinalized}">
+		受付終了<br>回答期間外です
+	</p>
+	<hr>
 
-<!--  実施期間終了後 -->
-<p th:if="${today > survey.endDate}">
-    受付終了<br>回答期間外です
-</p>
+	<!-- 実施期間中のみ回答ボタン表示 -->
+	<div th:if="${isOpen and !answered}">
+		<a th:href="@{/surveys/{id}/questions(id=${survey.surveyId})}">
+			スタート
+		</a>
 
-<hr>
-
-<!-- 実施期間中のみ回答ボタン表示 -->
-<div th:if="${today >= survey.startDate and today <= survey.endDate}">
-    <a th:href="@{/surveys/{id}/questions(id=${survey.id})}">
-        スタート
-    </a>
-</div>
+	</div>
 
 </body>
+
 </html>
