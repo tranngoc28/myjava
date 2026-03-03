@@ -1,6 +1,7 @@
 package com.myteam.myapp.services.auth;
 
 import java.time.Instant;
+import java.util.Optional;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -20,24 +21,38 @@ public class PasswordResetService {
 	private final UserRepository userRepository;
 	private final PasswordEncoder passwordEncoder;
 
+//	public PasswordResetToken validateToken(String token) {
+//		//		System.out.println("token " + token);
+//		PasswordResetToken resetToken = passwordResetTokenRepository
+//				.findByToken(token)
+//
+//				.orElseThrow(() -> new IllegalArgumentException("トークンが存在しません。"));
+//
+//		if (resetToken.isUsedFlg()) {
+//			throw new IllegalStateException("トークンが使用されました。");
+//		}
+//
+//		if (isExpired(resetToken)) {
+//			throw new IllegalStateException("有効期限が終了しました。");
+//		}
+//
+//		return resetToken;
+//	}
 	public PasswordResetToken validateToken(String token) {
-		//		System.out.println("token " + token);
-		PasswordResetToken resetToken = passwordResetTokenRepository
-				.findByToken(token)
 
-				.orElseThrow(() -> new IllegalArgumentException("トークンが存在しません。"));
+	    System.out.println("VALIDATING TOKEN: " + token);
 
-		if (resetToken.isUsedFlg()) {
-			throw new IllegalStateException("トークンが使用されました。");
-		}
+	    Optional<PasswordResetToken> optional =
+	            passwordResetTokenRepository.findByToken(token);
 
-		if (isExpired(resetToken)) {
-			throw new IllegalStateException("有効期限が終了しました。");
-		}
+	    if (optional.isEmpty()) {
+	        System.out.println("TOKEN NOT FOUND");
+	        throw new RuntimeException("Token not found");
+	    }
 
-		return resetToken;
+	    System.out.println("TOKEN OK");
+	    return optional.get();
 	}
-
 	private boolean isExpired(PasswordResetToken token) {
 		return token.getExpiredAt().isBefore(Instant.now());
 	}
