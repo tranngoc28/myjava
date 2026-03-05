@@ -1,0 +1,33 @@
+
+
+<div th:fragment="sidebar">
+
+<div class="sidebar">
+	<h3>社員満足度システム</h3>
+
+    <ul class="menu">
+
+        <li><a th:href="@{/}">トップ</a></li>
+
+        <li><a th:href="@{/question}">質問一覧</a></li>
+
+        <li><a th:href="@{/answer/create}">アンケート作成</a></li>
+
+        <li><a th:href="@{/survey/result}">集計結果閲覧</a></li>
+
+        <li>
+            <a href="#">全部</a>
+
+            <!-- 部署のフィルターをこちらに追加してください -->
+        </li>
+
+        <li>
+            <a th:href="@{/admin/account}">管理者アカウント</a>
+        </li>
+
+    </ul>
+
+</div>
+
+</div>
+

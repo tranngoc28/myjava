@@ -1,11 +1,13 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <title>Admin List</title>
+    <title>管理者アカウント管理</title>
 	<link rel="stylesheet" th:href="@{/style/admin_list.css}">
+	<link rel="stylesheet" th:href="@{/style/layout.css}">
+	
 </head>
 <body>
-
+	<div th:replace="layout/header :: header('管理者アカウント管理')"></div>
+	<div th:replace="layout/sidebar :: sidebar"></div>
 
     <!-- Add Button -->
     <div class="add-btn">
@@ -59,28 +61,7 @@
     </table>
 
 </div>
-<script>
-document.addEventListener("DOMContentLoaded", function() {
+<script th:src="@{/js/admin_list.js}"></script>
 
-    const popup = document.getElementById("popupMessage");
-
-    if (popup && popup.innerText.trim() !== "") {
-
-        popup.style.display = "block";
-        popup.style.opacity = "1";
-
-        // 3秒後 fade out
-        setTimeout(() => {
-
-            popup.style.opacity = "0";
-
-            setTimeout(() => {
-                popup.style.display = "none";
-            }, 500);
-
-        }, 3000);
-    }
-});
-</script>
 </body>
 </html>

@@ -21,6 +21,9 @@ public class CustomUserDetails implements UserDetails {
 	public Integer getUserId() {
 		return user.getUserId();
 	}
+	public String getDisplayName() {
+	    return user.getUsername(); // hoặc field tên thật trong DB
+	}
 
 	@Override
 	public Collection<? extends GrantedAuthority> getAuthorities() {

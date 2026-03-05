@@ -1,0 +1,14 @@
+<div th:fragment="header(title)">
+    <div class="header">
+
+        <div class="top-bar">
+            <h2 th:text="${title}"></h2>
+			
+            <div>
+                <span th:text="${username}?: 'NO USER'">DEFAULT</span>
+				
+                <button class="logout-btn">ログアウト</button>
+            </div>
+        </div>
+    </div>
+</div>
