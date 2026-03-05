@@ -31,25 +31,32 @@ public class SurveyAnswerTempService {
 		Survey survey = surveyRepository.findById(surveyId)
 				.orElseThrow(() -> new RuntimeException("アンケートが存在しません"));
 
-		if (!"open".equals(survey.getStatus())) {
+		if (!"OPEN".equals(survey.getStatus())) {
 			throw new RuntimeException("公開中のアンケートではありません");
 
 		}
+		//		System.out.println("==== SERVICE START ====");
+		//		System.out.println("surveyId = " + surveyId);
+		//		System.out.println("userId = " + userId);
+		//		System.out.println("questionId = " + questionId);
+		//		System.out.println("choiceId = " + choiceId);
 		//回答選択
+		// Responseが存在しなければ新規作成する。
+		// 既に存在する場合は作成せず、そのまま取得する。
 		Response response = responseRepository
 				.findBySurveyIdAndUserId(surveyId, userId)
-				.orElseGet(() -> {
-					Response newResponse = Response.builder()
-							.surveyId(surveyId)
-							.userId(userId)
-							.status("0")
-							.build();
-					return responseRepository.save(newResponse);
-				});
+				.orElse(null);
 
-		response.setStatus("0");
+		if (response == null) {
+			response = Response.builder()
+					.surveyId(surveyId)
+					.userId(userId)
+					.status("draft")
+					.build();
 
-		//一時保存
+			response = responseRepository.save(response);
+		}
+
 		ResponseAnswer answer = responseAnswerRepository
 				.findByResponseIdAndQuestionId(
 						response.getResponseId(), questionId)
@@ -62,5 +69,22 @@ public class SurveyAnswerTempService {
 
 		responseAnswerRepository.save(answer);
 
+	}
+
+	public void saveDraft(Integer surveyId, Integer userId) {
+
+		validateHasAnyAnswer(surveyId, userId);
+
+	}
+
+	private void validateHasAnyAnswer(Integer surveyId, Integer userId) {
+
+		boolean hasAnswer = responseRepository.existsBySurveyIdAndUserId(
+				surveyId, userId);
+
+		if (!hasAnswer) {
+			throw new IllegalStateException(
+					"まだ回答がありません。少なくとも1問選択してください。");
+		}
 	}
 }

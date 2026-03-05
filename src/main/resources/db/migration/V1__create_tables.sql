@@ -98,7 +98,7 @@ create table survey_users (
   survey_user_id INT not null AUTO_INCREMENT comment '番号'
   , survey_id INT not null comment 'アンケート番号'
   , user_id INT not null comment 'ユーザー番号'
-  , survey_role VARCHAR(30) not null comment '権限'
+  , survey_role VARCHAR(30) not null comment '権限:VIEWER, RESPONDENT'
   , mail_sent_flg  BOOLEAN default false not null comment 'メール送信'
   , mail_sent_at DATETIME comment '送信日'
   , confirmed_flg  BOOLEAN default false not null comment 'ユーザー確定'
@@ -114,7 +114,7 @@ create table surveys (
   , description TEXT comment '説明分'
   , respondent_start_at DATETIME comment '開始日'
   , respondent_end_at DATETIME comment '終了日'
-  , status VARCHAR(30) not null comment '状態'
+  , status VARCHAR(30) not null comment '状態:DRAFT / FINALIZED / OPEN / CLOSED / AGGREGATED'
   , created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP comment '登録日'
   , constraint surveys_PKC primary key (survey_id)
 ) comment 'アンケート(surveys)' ;
@@ -126,7 +126,7 @@ create table users (
   , username VARCHAR(100) not null comment 'ユーザー名　username'
   , email VARCHAR(255) not null comment 'メールアドレス　email'
   , password_hash VARCHAR(255) comment 'パスワード　password_hash'
-  , role VARCHAR(50) not null comment '権限　role'
+  , role VARCHAR(50) not null comment 'role:SURPERADMIN / ADMIN /USER'
   , deleted_flg BOOLEAN default false not null comment '削除'
   , department_id INT comment '部署番号'
   , created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP comment '登録日　created_at'

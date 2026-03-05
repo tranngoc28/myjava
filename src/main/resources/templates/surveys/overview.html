@@ -30,37 +30,24 @@
 
 	<h3>回答状況：</h3>
 
-	<!--  実施期間中 & 未回答 -->
-	<!--	<p th:if="${today >= survey.respondentStartAt -->
-	<!--           and today <= survey.respondentEndAt -->
-	<!--           and !answered}">-->
-	<!--		受付中<br>まだ、回答しません。<br>期間内に回答してください。-->
-	<!--	</p>-->
+	
 	<p th:if="${isOpen and !answered}">
 		受付中<br>まだ、回答しません。<br>期間内に回答してください。
 	</p>
-	<!--  実施期間中 & 回答済 -->
-	<!--	<p th:if="${today >= survey.respondentStartAt -->
-	<!--           and today <= survey.respondentEndAt -->
-	<!--           and answered}">-->
-	<!--		受付中<br>回答完了しました。-->
-	<!--	</p>-->
+	
 	<p th:if="${isOpen and answered}">
 		受付中<br>回答完了しました。
 	</p>
 
-	<!--  実施期間終了後 -->
-	<!--	<p th:if="${today > survey.respondentEndAt}">-->
-	<!--		受付終了<br>回答期間外です-->
-	<!--	</p>-->
+	
 	<p th:if="${isFinalized}">
 		受付終了<br>回答期間外です
 	</p>
 	<hr>
 
-	<!-- 実施期間中のみ回答ボタン表示 -->
+	
 	<div th:if="${isOpen and !answered}">
-		<a th:href="@{/surveys/{id}/questions(id=${survey.surveyId})}">
+		<a th:href="@{/surveys/{survey_id}/questions(survey_id=${survey.surveyId})}">
 			スタート
 		</a>
 

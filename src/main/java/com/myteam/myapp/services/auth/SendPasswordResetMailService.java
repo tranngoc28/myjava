@@ -56,7 +56,7 @@ public class SendPasswordResetMailService {
 		tokenRepository.save(entity);
 
 		// 6 send mail
-		String subject = "パスワード再設定のご案内";
+		String subject = "パスワード設定のご案内";
 		String body = "以下のリンクをクリックしてパスワードを設定してください。\n\n" +
 				"http://localhost:8080/auth/password?token=" + token + "\n\n" +
 				"※ このリンクは30分間有効です。";

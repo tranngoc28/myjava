@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="UTF-8">
+	<title>Insert title here</title>
+</head>
+
+<body>
+	<div class="title-bar">
+		社員満足度アンケート
+	</div>
+
+	<div class="content">
+<!--		<p>-->
+<!--			ご回答ありがとうございました。<br>-->
+<!--			アンケートの送信が完了しました。-->
+<!--		</p>-->
+<div th:if="${successMessage}" style="color: green;">
+		<p th:text="${successMessage}"></p>
+	</div>
+
+		<h3>【今後のご案内】</h3>
+
+		<ul>
+			<li>送信内容は保存され、回答内容の確認はできません。</li>
+			<li>画面右上の「ログアウト」ボタンを押してシステムから退出できます。</li>
+		</ul>
+	</div>
+</body>
+
+</html>

@@ -19,7 +19,7 @@ public class SecurityConfig {
 				.authorizeHttpRequests(auth -> auth
 						.requestMatchers("/auth/**").permitAll()
 						.requestMatchers("/auth/**", "/auth/password/**").permitAll()
-						.requestMatchers("/surveys/**").permitAll()
+						.requestMatchers("/surveys/**").authenticated()
 						.requestMatchers("/css/**", "/js/**").permitAll()
 //						.requestMatchers("/super-admin/**").hasRole("SUPERADMIN")
 //						.requestMatchers("/admin/**").hasRole("ADMIN")
@@ -47,7 +47,7 @@ public class SecurityConfig {
 									a.getAuthority().equals("ROLE_ADMIN"))) {
 								response.sendRedirect("/surveys");
 							} else {
-								response.sendRedirect("/home");
+								response.sendRedirect("/surveys/{survey_id}/overview");
 							}
 
 						}))

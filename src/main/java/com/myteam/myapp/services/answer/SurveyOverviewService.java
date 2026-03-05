@@ -1,8 +1,11 @@
 package com.myteam.myapp.services.answer;
 
+import java.util.Optional;
+
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
+import com.myteam.myapp.entity.Response;
 import com.myteam.myapp.entity.Survey;
 import com.myteam.myapp.exception.BusinessException;
 import com.myteam.myapp.repository.ResponseRepository;
@@ -26,16 +29,24 @@ public class SurveyOverviewService {
                 .orElseThrow(() ->
                         new BusinessException(
                                 "アンケートが存在しません",
-                                BusinessException.ErrorType.PAGE,
-                                null
+                                BusinessException.ErrorType.SCREEN,
+                                "surveys/error"
                         )
                 );
     }
 
     public boolean hasUserAnswered(Integer surveyId, Integer userId) {
 
-        return responseRepository
-                .existsBySurveyIdAndUserId(surveyId, userId);
+        Optional<Response> optionalResponse =
+                responseRepository.findBySurveyIdAndUserId(surveyId, userId);
+
+        if (optionalResponse.isEmpty()) {
+            return false;
+        }
+
+        Response response = optionalResponse.get();
+
+        return !"draft".equalsIgnoreCase(response.getStatus());
     }
     
     

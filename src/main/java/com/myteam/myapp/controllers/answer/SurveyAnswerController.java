@@ -1,7 +1,9 @@
 package com.myteam.myapp.controllers.answer;
 
 import java.util.List;
+import java.util.Map;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -10,6 +12,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.myteam.myapp.entity.Category;
@@ -48,13 +51,13 @@ public class SurveyAnswerController {
 
 		boolean isFinalized = "AGGREGATED".equals(survey.getStatus()) || "CLOSED".equals(survey.getStatus());
 		boolean isOpen = "OPEN".equals(survey.getStatus());
-		 if (!isOpen && !isFinalized) {
-		        throw new BusinessException(
-		                "アンケート状態が不正です",
-		                BusinessException.ErrorType.PAGE,
-		                null
-		        );
-		    }
+		if (!isOpen && !isFinalized) {
+			throw new BusinessException(
+					"申し訳ありません。\r\n"
+							+ "指定されたアンケートは存在しません。",
+					BusinessException.ErrorType.SCREEN,
+					"surveys/error");
+		}
 
 		model.addAttribute("survey", survey);
 		model.addAttribute("answered", answered);
@@ -71,34 +74,61 @@ public class SurveyAnswerController {
 			Model model) {
 
 		List<Category> categories = surveyQuestionService.getSurveyStructure(surveyId);
-
+		Map<Integer, Integer> draftAnswers =
+	            surveyQuestionService.getUserDraftAnswers(
+	                    surveyId,
+	                    user.getUserId()
+	            );
 		model.addAttribute("categories", categories);
 		model.addAttribute("surveyId", surveyId);
+		model.addAttribute("draftAnswers", draftAnswers);
 
 		return "surveys/questions";
 	}
 
 	@PostMapping("/{survey_id}/answers")
-	public String tempSave(
-			@PathVariable("survey_id") Integer surveyId,
-			@RequestParam Integer questionId,
-			@RequestParam Integer choiceId,
-			@AuthenticationPrincipal CustomUserDetails user,
-			RedirectAttributes redirectAttributes) {
-		Integer userId = 1;
-		surveyAnswerTempService.saveTempAnswer(
-				surveyId,
-				//                user.getUserId(),
-				userId,
-				questionId,
-				choiceId);
+	@ResponseBody
+	public ResponseEntity<?> tempSave(
+	        @PathVariable("survey_id") Integer surveyId,
+	        @RequestParam Integer questionId,
+	        @RequestParam Integer choiceId,
+	        @AuthenticationPrincipal CustomUserDetails user) {
 
-		redirectAttributes.addFlashAttribute("message", "一時保存成功");
+	    surveyAnswerTempService.saveTempAnswer(
+	            surveyId,
+	            user.getUserId(),
+	            questionId,
+	            choiceId);
 
-		return "redirect:/surveys/" + surveyId + "/questions";
+	    return ResponseEntity.ok().build();
+	}
+	@PostMapping("/{survey_id}/answers/draft")
+	public String saveDraft(
+	        @PathVariable("survey_id") Integer surveyId,
+	        @AuthenticationPrincipal CustomUserDetails user,
+	        RedirectAttributes redirectAttributes) {
+
+	    try {
+
+	        surveyAnswerTempService.saveDraft(
+	                surveyId,
+	                user.getUserId());
+
+	        redirectAttributes.addFlashAttribute(
+	                "successMessage",
+	                "一時保存しました。");
+
+	    } catch (IllegalStateException e) {
+
+	        redirectAttributes.addFlashAttribute(
+	                "errorMessage",
+	                e.getMessage());
+	    }
+
+	    return "redirect:/surveys/" + surveyId + "/questions";
 	}
 
-	@PostMapping("/{survey_id}/submit")
+	@PostMapping("/{survey_id}/answers/submit")
 	public String submit(
 			@PathVariable("survey_id") Integer surveyId,
 			@AuthenticationPrincipal CustomUserDetails user,
@@ -106,9 +136,12 @@ public class SurveyAnswerController {
 
 		surveyAnswerSubmitService.submit(surveyId, user.getUserId());
 
-		redirectAttributes.addFlashAttribute("message", "送信成功");
+		redirectAttributes.addFlashAttribute("successMessage", "ご回答ありがとうございました。アンケートの送信が完了しました。");
 
-		// Redirect về trang tổng quan sau khi submit
-		return "redirect:/surveys/" + surveyId + "/overview";
+		return "redirect:/surveys/complete";
+	}
+	@GetMapping("/complete")
+	public String complete() {
+	    return "surveys/survey_complete";
 	}
 }

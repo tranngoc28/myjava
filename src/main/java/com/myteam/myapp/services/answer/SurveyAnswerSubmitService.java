@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import com.myteam.myapp.entity.Question;
 import com.myteam.myapp.entity.Response;
 import com.myteam.myapp.entity.Survey;
+import com.myteam.myapp.exception.BusinessException;
 import com.myteam.myapp.repository.QuestionRepository;
 import com.myteam.myapp.repository.ResponseAnswerRepository;
 import com.myteam.myapp.repository.ResponseRepository;
@@ -29,49 +30,78 @@ public class SurveyAnswerSubmitService {
 
 	public void submit(Integer surveyId, Integer userId) {
 
-		// 必須・存在・状態チェック
-		if (surveyId == null) {
-			throw new RuntimeException("アンケートが存在しません");
-		}
 		Survey survey = surveyRepository.findById(surveyId)
-				.orElseThrow(() -> new RuntimeException("アンケートが存在しません"));
+	            .orElseThrow(() -> new BusinessException(
+	                    "アンケートが存在しません",
+	                    BusinessException.ErrorType.PAGE,
+	                    "surveys/" + surveyId + "/questions"
+	            ));
 
-		if (!"open".equals(survey.getStatus())) {
-			throw new RuntimeException("公開中のアンケートではありません");
+	    if (!"OPEN".equals(survey.getStatus())) {
+	        throw new BusinessException(
+	                "公開中のアンケートではありません",
+	                BusinessException.ErrorType.PAGE,
+	                "surveys/" + surveyId + "/questions"
+	        );
+	    }
 
-		}
-		Response response = responseRepository
-				.findBySurveyIdAndUserId(surveyId, userId)
-				.orElseThrow(() -> new RuntimeException("アンケートが存在しません"));
-		
-		if (survey.getRespondentStartAt() != null &&
-				survey.getRespondentStartAt().isAfter(LocalDateTime.now())) {
-			throw new RuntimeException("まだ回答期間ではありません");
-		}
-		
-		if (survey.getRespondentEndAt() != null &&
-				survey.getRespondentEndAt().isBefore(LocalDateTime.now())) {
-			throw new RuntimeException("回答期限が終了しています");
-		}
+	    if (survey.getRespondentStartAt() != null &&
+	            survey.getRespondentStartAt().isAfter(LocalDateTime.now())) {
+	        throw new BusinessException(
+	                "まだ回答期間ではありません",
+	                BusinessException.ErrorType.PAGE,
+	                "surveys/" + surveyId + "/questions"
+	        );
+	    }
 
-		List<Question> requiredQuestions = questionRepository.findRequiredQuestionsBySurveyId(surveyId);
-		for (Question q : requiredQuestions) {
-			boolean answered = responseAnswerRepository
-					.findByResponseIdAndQuestionId(response.getResponseId(), q.getQuestionId())
-					.isPresent();
-			if (!answered) {
-				throw new RuntimeException("未回答の必須質問があります");
-			}
-		}
+	    if (survey.getRespondentEndAt() != null &&
+	            survey.getRespondentEndAt().isBefore(LocalDateTime.now())) {
+	        throw new BusinessException(
+	                "回答期限が終了しています",
+	                BusinessException.ErrorType.PAGE,
+	                "surveys/" + surveyId + "/questions"
+	        );
+	    }
 
-		if ("submitted".equals(response.getStatus())) {
-			throw new RuntimeException("既に送信されています");
-		}
+	    Response response = responseRepository
+	            .findBySurveyIdAndUserId(surveyId, userId)
+	            .orElseThrow(() -> new BusinessException(
+	                    "回答情報が存在しません",
+	                    BusinessException.ErrorType.PAGE,
+	                    "surveys/" + surveyId + "/questions"
+	            ));
 
-		response.setStatus("submitted");
-		response.setSubmittedAt(LocalDateTime.now());
+	    // 🔥 Quan trọng: chỉ cho submit khi đang draft
+	    if (!"draft".equals(response.getStatus())) {
+	        throw new BusinessException(
+	                "既に送信されています",
+	                BusinessException.ErrorType.PAGE,
+	                "surveys/" + surveyId + "/questions"
+	        );
+	    }
 
-		responseRepository.save(response);
+	    // 🔎 Check required questions
+	    List<Question> requiredQuestions =
+	            questionRepository.findRequiredQuestionsBySurveyId(surveyId);
 
+	    for (Question q : requiredQuestions) {
+	        boolean answered = responseAnswerRepository
+	                .findByResponseIdAndQuestionId(
+	                        response.getResponseId(),
+	                        q.getQuestionId())
+	                .isPresent();
+
+	        if (!answered) {
+	            throw new BusinessException(
+	                    "未回答の必須質問があります",
+	                    BusinessException.ErrorType.PAGE,
+	                    "surveys/" + surveyId + "/questions"
+	            );
+	        }
+	    }
+
+	    response.setStatus("SUBMITTED");
+	    response.setSubmittedAt(LocalDateTime.now());
+	    responseRepository.save(response);
 	}
 }

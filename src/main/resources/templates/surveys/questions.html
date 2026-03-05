@@ -1,10 +1,74 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-<meta charset="UTF-8">
-<title>Insert title here</title>
+	<meta charset="UTF-8">
+	<meta name="_csrf" th:content="${_csrf.token}" />
+	<meta name="_csrf_header" th:content="${_csrf.headerName}" />
+	<title>Survey Question</title>
 </head>
+
 <body>
 
+	<h2>社員満足度アンケート</h2>
+
+	<!-- LEFT CATEGORY NAV -->
+	<div id="categoryNav"></div>
+	<div th:if="${successMessage}" style="color: green;">
+		<p th:text="${successMessage}"></p>
+	</div>
+
+	<div th:if="${errorMessage}" style="color: red;">
+		<p th:text="${errorMessage}"></p>
+	</div>
+	<form th:action="@{/surveys/{survey_id}/answers/draft(survey_id=${surveyId})}" method="post"
+		style="display: inline;">
+
+		<button type="submit">
+			一時保存
+		</button>
+	</form>
+	<form method="post" th:action="@{/surveys/{survey_id}/answers/submit(survey_id=${surveyId})}"
+		th:attr="data-survey-id=${surveyId}">
+
+		<!-- CATEGORY LOOP -->
+		<div th:each="category : ${categories}" class="category-box" style="display:none;">
+
+			<h3 th:text="${category.name}"></h3>
+
+			<!-- QUESTION LOOP -->
+			<div th:each="question : ${category.question}">
+
+				<p>
+					<strong th:text="${question.questionText}"></strong>
+				</p>
+
+				<!-- CHOICE LOOP -->
+				<div th:each="choice : ${question.questionChoice}">
+
+					<label>
+						<input type="radio" th:name="${'q_' + question.questionId}" th:value="${choice.id}"
+							th:attr="data-question-id=${question.questionId}"
+							th:checked="${draftAnswers[question.questionId] == choice.id}" />
+						<span th:text="${choice.label}"></span>
+					</label>
+
+				</div>
+
+			</div>
+
+		</div>
+
+		<br>
+
+		<button type="button" id="nextBtn" style="display:none;">次へ</button>
+		<button type="submit" id="submitBtn" style="display:none;">送信</button>
+
+	</form>
+
+	<script th:src="@{/js/save-draft.js}"></script>
+	<script th:src="@{/js/surveyquestion.js}"></script>
+
 </body>
+
 </html>
