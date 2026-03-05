@@ -18,13 +18,15 @@ public class SecurityConfig {
 		http
 				.authorizeHttpRequests(auth -> auth
 						.requestMatchers("/auth/**").permitAll()
-						.requestMatchers("/auth/**", "/auth/password/**").permitAll()
-						.requestMatchers("/surveys/**").authenticated()
+						.requestMatchers("/admin/**").permitAll()//テスト用
+						.requestMatchers("/auth/**", "/auth/password/**").permitAll()//テスト用
+						.requestMatchers("/surveys/**").authenticated()//テスト用
 						.requestMatchers("/css/**", "/js/**").permitAll()
-						.requestMatchers("/super-admin/**").hasRole("SUPERADMIN")
-						.requestMatchers("/admin/**").hasRole("ADMIN")
-						.requestMatchers("/home/**").hasRole("USER")
-						.requestMatchers("/surveys/**").hasRole("USER")
+						.requestMatchers("/style/**").permitAll()
+//						.requestMatchers("/super-admin/**").hasRole("SUPERADMIN")
+//						.requestMatchers("/admin/**").hasRole("ADMIN")
+//						.requestMatchers("/home/**").hasRole("USER")
+//						.requestMatchers("/surveys/**").hasRole("USER")
 						.anyRequest().authenticated()
 //						.anyRequest().permitAll()    //仮コード  //NO user info  //NO  role  //NO authentication   コードに現在のユーザーを取得する場所がある場合 → null になります。
 						)

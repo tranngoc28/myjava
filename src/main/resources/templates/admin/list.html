@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin List</title>
+	<link rel="stylesheet" th:href="@{/style/admin_list.css}">
+</head>
+<body>
+
+
+    <!-- Add Button -->
+    <div class="add-btn">
+        <a th:href="@{/admin/create}">
+            <button>管理アカウント追加</button>
+        </a>
+    </div>
+	<div id="popupMessage">
+	    <span th:text="${successMessage}"></span>
+	</div>
+    <!-- Table -->
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>管理者名</th>
+            <th>メールアドレス</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="admin : ${allAdmins}">
+            <td th:text="${admin.userId}"></td>
+            <td th:text="${admin.username}"></td>
+            <td th:text="${admin.email}"></td>
+
+            <td>
+                <div class="action-buttons">
+
+                    <!-- 編集 -->
+                    <a th:href="@{/admin/update/{id}(id=${admin.userId})}">
+                        <button type="button" class="edit-btn">編集</button>
+                    </a>
+
+                    <!-- 削除 -->
+                    <form th:action="@{/admin/delete/{id}(id=${admin.userId})}"
+                          method="post"
+                          style="display:inline;">
+                        <button type="submit"
+                                class="delete-btn"
+                                onclick="return confirm('本当に削除しますか？')">
+                            削除
+                        </button>
+                    </form>
+
+                </div>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const popup = document.getElementById("popupMessage");
+
+    if (popup && popup.innerText.trim() !== "") {
+
+        popup.style.display = "block";
+        popup.style.opacity = "1";
+
+        // 3秒後 fade out
+        setTimeout(() => {
+
+            popup.style.opacity = "0";
+
+            setTimeout(() => {
+                popup.style.display = "none";
+            }, 500);
+
+        }, 3000);
+    }
+});
+</script>
+</body>
+</html>

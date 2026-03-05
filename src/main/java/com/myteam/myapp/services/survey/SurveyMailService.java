@@ -48,23 +48,7 @@ public class SurveyMailService {
 		String targetRole = type.equals("START")
 				? "respondent"
 				: "viewer";
-		//
-		//		for (SurveyUsers su : surveyUsers) {
-		//			if (targetRole.equalsIgnoreCase(su.getSurveyRole())) {
-		//				userRepository.findById(su.getUserId()).ifPresent(user -> {
-		//					if (!user.isDeletedFlg()) {
-		//						recipientEmails.add(user.getEmail());
-		//					}
-		//				});
-		//			}
-		//		}
-		//
-		//		List<User> admins = userRepository.findAdminUsers();
-		//		for (User admin : admins) {
-		//			if (!admin.isDeletedFlg()) {
-		//				recipientEmails.add(admin.getEmail());
-		//			}
-		//		}
+		
 		List<Integer> userIds = surveyUser.stream()
 				.filter(su -> targetRole.equalsIgnoreCase(su.getSurveyRole()))
 				.map(SurveyUser::getUserId)

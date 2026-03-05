@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.myteam.myapp.entity.User;
 import com.myteam.myapp.services.admin.AdminAccountService;
@@ -19,52 +20,74 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping("/admin")
 public class AdminController {
 
-    private final AdminAccountService adminAccountService;
+	private final AdminAccountService adminAccountService;
 
-    @GetMapping("/all")
-    public String getAllAdmins(Model model) {
+	@GetMapping("/all")
+	public String getAllAdmins(Model model) {
 
-        List<User> users = adminAccountService.getAllAdmins();
-        model.addAttribute("allAdmins", users);
+		List<User> users = adminAccountService.getAllAdmins();
+		model.addAttribute("allAdmins", users);
 
-        return "admin/list";
-    }
+		return "admin/list";
+	}
 
-    @PostMapping("/create")
-    public String createAdmin(User user, Model model) {
+	@GetMapping({ "/create", "/update/{user_id}" })
+	public String adminForm(
+			@PathVariable(value = "user_id", required = false) Integer userId,
+			Model model) {
 
-        User created = adminAccountService.createAdmin(user);
+		if (userId != null) {
+			User user = adminAccountService.getAdminById(userId);
+			model.addAttribute("user", user);
+		}
 
-        model.addAttribute("message", "管理者アカウントが正常に作成されました。");
-        model.addAttribute("user", created);
-        model.addAttribute("allAdmins", adminAccountService.getAllAdmins());
+		return "admin/form";
+	}
 
-        return "admin/list";
-    }
+	@PostMapping("/create")
+	public String createAdmin(User user,
+			RedirectAttributes redirectAttributes,
+			Model model) {
 
-    @PostMapping("/update/{user_id}")
-    public String updateAdmin(@PathVariable("user_id") Integer userId,
-                              User updatedUser,
-                              Model model) {
+		User created = adminAccountService.createAdmin(user);
 
-        User updated = adminAccountService.updateAdmin(userId, updatedUser);
+		redirectAttributes.addFlashAttribute(
+	            "successMessage",
+	            "管理者アカウントが正常に作成されました。"
+	    );
 
-        model.addAttribute("message", "管理者アカウントが更新されました。");
-        model.addAttribute("user", updated);
-        model.addAttribute("allAdmins", adminAccountService.getAllAdmins());
+		return "redirect:/admin/all";
+	}
 
-        return "admin/list";
-    }
+	@PostMapping("/update/{user_id}")
+	public String updateAdmin(@PathVariable("user_id") Integer userId,
+			User updatedUser,
+			RedirectAttributes redirectAttributes,
+			Model model) {
 
-    @PostMapping("/delete/{user_id}")
-    public String deleteAdmin(@PathVariable("user_id") Integer userId,
-                              Model model) {
+		User updated = adminAccountService.updateAdmin(userId, updatedUser);
 
-        adminAccountService.deleteAdmin(userId);
+		redirectAttributes.addFlashAttribute(
+	            "successMessage",
+	            "管理者アカウントが更新されました。"
+	    );
 
-        model.addAttribute("message", "削除しました。");
-        model.addAttribute("allAdmins", adminAccountService.getAllAdmins());
 
-        return "admin/list";
-    }
+		return "redirect:/admin/all";
+	}
+
+	@PostMapping("/delete/{user_id}")
+	public String deleteAdmin(@PathVariable("user_id") Integer userId,
+			RedirectAttributes redirectAttributes,
+			Model model) {
+
+		adminAccountService.deleteAdmin(userId);
+
+		redirectAttributes.addFlashAttribute(
+	            "successMessage",
+	            "削除しました。"
+	    );
+
+		return "redirect:/admin/all";
+	}
 }

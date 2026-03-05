@@ -1,0 +1,104 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+	display: flex;
+	background-color: #f4f6f9;
+}
+
+/* ===== Sidebar ===== */
+
+
+/* Add button */
+.add-btn {
+	margin-bottom: 20px;
+}
+
+.add-btn a {
+	text-decoration: none;
+}
+
+.add-btn button {
+	padding: 8px 15px;
+	background-color: #5c7ea6;
+	color: white;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.add-btn button:hover {
+	background-color: #47688c;
+}
+
+/* Table */
+table {
+	width: 100%;
+	border-collapse: collapse;
+	background-color: white;
+}
+
+thead {
+	background-color: #e5e7ea;
+}
+
+th,
+td {
+	padding: 12px;
+	border: 1px solid #ddd;
+	text-align: left;
+}
+
+.action-buttons {
+	display: flex;
+	gap: 8px;
+}
+
+.edit-btn {
+	background-color: #3b6ea5;
+	color: white;
+	border: none;
+	padding: 6px 10px;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.delete-btn {
+	background-color: #e74c3c;
+	color: white;
+	border: none;
+	padding: 6px 10px;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.edit-btn:hover {
+	background-color: #2c5585;
+}
+
+.delete-btn:hover {
+	background-color: #c0392b;
+}
+
+#popupMessage {
+	display: none;
+	position: fixed;
+	top: 15%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	background: #d4edda;
+	color: #155724;
+	padding: 25px 40px;
+	border-radius: 12px;
+	font-size: 18px;
+	font-weight: bold;
+	box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+	z-index: 9999;
+	text-align: center;
+	min-width: 300px;
+	transition: opacity 0.5s;
+}

@@ -10,6 +10,7 @@ import com.myteam.myapp.entity.User;
 
 public interface UserRepository extends JpaRepository<User, Integer> {
 	Optional<User> findByEmail(String email);
+	
 
 	//Data JPAはメソッドからクエリを生成する
 	List<User> findByRoleInAndDeletedFlgFalse(Collection<User.Role> roles);

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>管理者フォーム</title>
+
+    <link rel="stylesheet" th:href="@{/style/admin_form.css}">
+</head>
+
+<body>
+
+<div class="main">
+
+    <h2 th:text="${user != null} ? '管理者更新' : '管理者追加'"></h2>
+
+    <!-- Error Message -->
+    <div th:if="${error}" style="color:red;">
+        <p th:text="${error}"></p>
+    </div>
+
+    <!-- Form -->
+    <form th:action="${user != null}
+            ? @{/admin/update/{id}(id=${user.userId})}
+            : @{/admin/create}"
+          method="post">
+
+        <!-- Username -->
+        <div>
+            <label>管理者名</label>
+            <input type="text"
+                   name="username"
+                   required
+                   th:value="${user?.username}">
+        </div>
+
+        <br>
+
+        <!-- Email -->
+        <div>
+            <label>メールアドレス</label>
+            <input type="email"
+                   name="email"
+                   required
+                   th:value="${user?.email}">
+        </div>
+
+        <br>
+
+        <!-- Button -->
+        <div>
+            <button type="submit"
+                    th:text="${user != null} ? '更新' : '登録'">
+            </button>
+
+            <!-- Back -->
+            <a th:href="@{/admin/all}">
+                <button type="button">戻る</button>
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>
